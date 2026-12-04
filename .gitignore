@@ -6,3 +6,23 @@ token.json
 .DS_Store
 Thumbs.db
 desktop.ini
+# ==========================================
+# HOLLYREXDRIVE - Regole per la Vetrina PWA
+# ==========================================
+# Ignora tutto il codice Python locale (Flask)
+HollyRexDrive/*.py
+HollyRexDrive/__pycache__/
+HollyRexDrive/*.bat
+
+# Ignora configurazioni personali e account
+HollyRexDrive/.vscode/
+HollyRexDrive/accounts/
+
+# Ignora file temporanei o vecchi backup
+HollyRexDrive/OLD_*
+
+# MANTIENI QUESTI FILE (NON IGNORARLI):
+# HollyRexDrive/index.html
+# HollyRexDrive/serviceworker.js
+# HollyRexDrive/static/ (tutto il contenuto)
+# HollyRexDrive/templates/esplora.html
