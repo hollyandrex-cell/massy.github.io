@@ -3,19 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   
-    <!-- FAVICON E MANIFEST -->
-    <link rel="apple-touch-icon" sizes="192x192" href="./bau-192x192.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="./bau-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="./bau-512x512.png">
-    <link rel="manifest" href="./manifest.json">
-    <link rel="shortcut icon" href="./bau-192x192.png">
-    <title>Holly & Rex - Multi Drive Manager</title>
     
-    <!-- META DESCRIPTION PER GOOGLE -->
-    <meta name="description" content="Holly & Rex Drive Manager: I tuoi 5 mondi digitali custoditi dai bau. Musica, Foto, Documenti e Pet Diary in un unico posto sicuro.">
-    <meta name="keywords" content="Holly Rex, Drive Manager, Musica, Foto, Backup, Pet Diary">
-    <meta name="author" content="Massy & Ling">
+    <!-- FAVICON E MANIFEST -->
+    <link rel="apple-touch-icon" sizes="192x192" href="/static/bau-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/bau-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/static/bau-512x512.png">
+    <link rel="manifest" href="/static/manifest.json">
+    <link rel="shortcut icon" href="/static/bau-192x192.png">
+    <title>Holly & Rex - Multi Drive Manager</title>
+
+    <meta name="description" content="Holly & Rex Drive Manager: I tuoi mondi digitali custoditi dai bau.">
     <meta name="theme-color" content="#ff6b8a">
 
     <style>
@@ -23,252 +20,554 @@
         body {
             margin: 0; padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            height: 100vh;
-            background: radial-gradient(circle at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.75) 100%), 
-                        url('sfondo-bau.jpg'); 
-            background-size: cover; background-position: center;
-            color: white; overflow-x: hidden;
+            min-height: 100vh;
+            background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.75) 100%),
+                url('/static/sfondo-bau.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            overflow-x: hidden;
+            transition: background 0.8s ease; /* Transizione dolce per lo Scirocco */
         }
 
         .main-layout {
-            display: grid; grid-template-columns: 1fr 2fr 1fr;
-            height: 100vh; padding: 40px; box-sizing: border-box; align-items: center;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            min-height: calc(100vh - 90px);
+            padding: 20px 40px 40px 40px;
+            box-sizing: border-box;
+            align-items: center;
         }
 
-        .side-column { display: flex; flex-direction: column; gap: 20px; justify-content: center; }
+        .side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            justify-content: center;
+        }
 
-        .center-content { text-align: center; margin-top: 120px; text-shadow: 0 4px 20px rgba(0,0,0,0.9); }
+        .center-content {
+            text-align: center;
+            margin-top: 90px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+        }
+
+        /* --- BOLLETTINO DEI BAU (IN ALTO NEL CIELO SU DESKTOP) --- */
+        .bau-meteo-bar {
+            text-align: center;
+            font-family: inherit;
+            font-size: 13px;
+            color: #e2e8f0;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            padding: 6px 18px;
+            margin: 8px auto 0 auto;
+            width: fit-content;
+            max-width: 90%;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            user-select: none;
+            
+            /* ✨ MODIFICA LING: Animazione fluttuante e contrasto dinamico */
+            animation: floatBau 6s ease-in-out infinite;
+            border-left: 3px solid rgba(255, 183, 77, 0.6);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8); 
+        }
+
+        @keyframes floatBau {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        .bau-meteo-bar:hover {
+            background: rgba(0, 0, 0, 0.55);
+            border-color: rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* ✨ MODIFICA LING: Modalità Scirocco Zen (Preserva i colori dei bau!) */
+        body.modalita-scirocco {
+            background: radial-gradient(circle at center, rgba(255, 160, 80, 0.15) 0%, rgba(180, 90, 40, 0.6) 100%),
+                        url('/static/sfondo-bau.jpg');
+        }
+
+        /* Overlay caldo impercettibile che non tocca le foto */
+        body.modalita-scirocco::before {
+            content: '';
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 140, 60, 0.08);
+            pointer-events: none; z-index: 1;
+            transition: background 0.5s ease;
+        }
+
         h1 {
-            font-size: 3rem; margin: 0;
+            font-size: 3rem;
+            margin: 0;
             background: linear-gradient(to right, #ffecd2, #fcb69f);
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgba(0,0,0,0.5));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
         }
-        p.subtitle { font-size: 1.3rem; opacity: 0.95; margin-top: 15px; font-weight: 300; letter-spacing: 1px; }
+
+        p.subtitle {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-top: 15px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
 
         .drive-card {
-            background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 16px; padding: 20px; text-align: center; cursor: pointer;
-            transition: all 0.3s ease; box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            
+            /* ✨ MODIFICA LING: Luce interna zen per profondità costante */
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
-        .drive-card:hover { transform: scale(1.05); background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.4); }
-        
+
+        .drive-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
         .icon { font-size: 2rem; margin-bottom: 8px; display: block; }
         .drive-name { font-weight: bold; font-size: 1rem; display: block; margin-bottom: 4px; }
         .drive-status { font-size: 0.75rem; opacity: 0.7; }
-        
-        .music-tv-card .card-icon { font-size: 2rem; margin-bottom: 8px; display: block; }
-        .music-tv-card h3 { font-size: 1rem; margin: 0 0 4px; font-weight: bold; }
-        .music-tv-card p { font-size: 0.75rem; opacity: 0.7; margin: 0; }
 
-        .c1 .icon { color: #FFD700; } .c2 .icon { color: #00BFFF; }
-        .c3 .icon { color: #FF69B4; } .c4 .icon { color: #98FB98; } .c5 .icon { color: #DDA0DD; }
-        .music-tv-card .card-icon { color: #ff6b8a; }
+        /* Colori Icone */
+        .c1 .icon { color: #FFD700; }
+        .c2 .icon { color: #00BFFF; }
+        .c3 .icon { color: #FF69B4; }
+        .c4 .icon { color: #98FB98; }
+        .c5 .icon { color: #DDA0DD; }
+        .c6 .icon { color: #FFA07A; }
+        .c7 .icon { color: #87CEEB; }
+        .c8 .icon { color: #FF7F50; }
 
-        .action-btn {
-            position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
-            background: linear-gradient(45deg, #ff9a9e, #fad0c4); border: none;
-            padding: 12px 35px; border-radius: 50px; color: #333; font-weight: bold;
-            font-size: 1.1rem; cursor: pointer; box-shadow: 0 5px 20px rgba(255, 154, 158, 0.4);
-            transition: transform 0.2s;
-        }
-        .action-btn:hover { transform: translateX(-50%) scale(1.05); }
+        /* === MOBILE === */
+        @media (max-width: 768px) {
+            .bau-meteo-bar { display: none !important; }
+            .c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8 { display: none !important; }
+            .center-content { margin-top: 24vh !important; }
+            .main-layout { padding-bottom: 120px !important; }
 
-        /* === MOBILE: TUTTE LE REGOLE QUI DENTRO === */
-        @media (max-width: 768px) { 
-            /* Nascondi elementi desktop */
-            .c1, .c2, .c3, .music-tv-card, .c5, .action-btn { display: none !important; }
-            
-            /* Abbassa titolo e sottotitolo */
-            .center-content { margin-top: 37vh !important; } 
-
-            /* Hamburger Menu - Stile Base */
             .hamburger-menu {
-                display: flex !important; 
-                position: fixed; 
-                top: 20px; 
-                left: 20px;
-                z-index: 1001; 
-                width: 40px; 
-                height: 30px;
-                flex-direction: column; 
-                justify-content: space-between;
-                cursor: pointer; 
-                padding: 0;
-                background: rgba(255, 255, 255, 0.15); 
-                backdrop-filter: blur(10px);
-                border: 1px solid rgba(255, 255, 255, 0.3); 
-                border-radius: 8px;
-                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                display: flex !important;
+                position: fixed; top: 55px; left: 20px; z-index: 1001;
+                width: 40px; height: 30px; flex-direction: column;
+                justify-content: space-between; cursor: pointer; padding: 0;
+                background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
             }
-            
-            /* Le tre linee dell'hamburger */
             .hamburger-menu span {
-                display: block; 
-                height: 3px; 
-                width: 100%;
-                background-color: #ffffff; 
-                border-radius: 3px; 
-                transition: all 0.3s ease;
+                display: block; height: 3px; width: 100%;
+                background-color: #ffffff; border-radius: 3px; transition: all 0.3s ease;
             }
-
-            /* === MENU A SCOMPARSA (CSS MANCANTE AGGIUNTO ORA) === */
             .mobile-nav {
-                display: flex; 
-                position: fixed; 
-                top: 0; 
-                left: -115%; /* Nascosto fuori schermo a sinistra */
-                width: 100%; 
-                height: 100vh; 
-                background: rgba(10, 12, 20, 0.95);
-                backdrop-filter: blur(20px); 
-                flex-direction: column;
-                justify-content: center; 
-                align-items: center;
-                z-index: 1000; 
-                padding: 20px;
-                transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Animazione fluida */
+                display: flex; position: fixed; top: 0; left: -115%;
+                width: 100%; height: 100vh; background: rgba(10, 12, 20, 0.95);
+                backdrop-filter: blur(20px); flex-direction: column;
+                justify-content: center; align-items: center; z-index: 1000;
+                padding: 55px 20px 20px 0px !important;  transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                 overflow-y: auto;
             }
-            
-            /* Quando attivo, entra nello schermo */
-            .mobile-nav.active { 
-                left: 0; 
+            #bau-meteo-mobile {
+                margin-bottom: 20px !important; /* Spazio tra meteo e primo link */
+                margin-top: 10px !important;   /* Opzionale: dà un po' di aria anche sopra */
             }
-
-            /* Stile dei link nel menu */
+            .mobile-nav.active { left: 0; }
             .mobile-nav a {
-                color: #ffffff; 
-                text-decoration: none;
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-                font-size: 1.2rem; 
-                font-weight: 600; 
-                margin: 12px 0;
-                padding: 15px 30px; 
-                background: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 255, 255, 0.15); 
-                border-radius: 16px;
-                width: 80%; 
-                max-width: 300px; 
-                text-align: center;
-                display: flex; 
-                align-items: center; 
-                justify-content: center; 
-                gap: 10px;
+                color: #ffffff; text-decoration: none; font-family: 'Segoe UI', sans-serif;
+                font-size: 1.05rem; font-weight: 600; margin: 6px 0; padding: 12px 20px;
+                background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+                border-radius: 14px; width: 85%; max-width: 320px; text-align: center;
+                display: flex; align-items: center; justify-content: center; gap: 10px;
                 transition: all 0.3s ease;
             }
-            
-            .mobile-nav a:hover, .mobile-nav a:active {
-                background: rgba(255, 107, 138, 0.2); 
-                border-color: #ff6b8a; 
-                transform: scale(1.02);
-            }
-
-            /* Blocca lo scroll del body quando il menu è aperto */
-            body.no-scroll { 
-                overflow: hidden; 
-            }
+            body.no-scroll { overflow: hidden; }
         }
 
-        /* Desktop: nascondi hamburger e menu mobile */
         @media (min-width: 769px) {
             .hamburger-menu, .mobile-nav { display: none !important; }
         }
+
+        /* MODALE DOCUMENTI & MUSICA */
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: rgba(30, 30, 40, 0.95); border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px; width: 90%; max-width: 800px; max-height: 80vh;
+            padding: 30px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .modal-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 15px;
+        }
+        .modal-title { font-size: 1.5rem; font-weight: bold; color: #fff; }
+        .close-modal { cursor: pointer; font-size: 2rem; color: #aaa; transition: 0.3s; }
+        .close-modal:hover { color: #ff6b8a; }
+        .modal-body {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+            overflow-y: auto; padding-right: 10px; flex: 1;
+        }
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 3px; }
+        .section-title { font-size: 1.1rem; color: #ff9a9e; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .file-list { display: flex; flex-direction: column; gap: 8px; }
+        .file-item {
+            background: rgba(255, 255, 255, 0.05); padding: 10px 15px; border-radius: 10px;
+            display: flex; align-items: center; gap: 10px; transition: 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.05); cursor: pointer;
+        }
+        .file-item:hover { background: rgba(255, 255, 255, 0.1); transform: translateX(5px); }
+        .file-icon { font-size: 1.5rem; }
+        .file-info { display: flex; flex-direction: column; overflow: hidden; }
+        .file-name { font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .file-meta { font-size: 0.75rem; color: #aaa; margin-top: 2px; }
+
+        @media (max-width: 768px) {
+            .modal-body { grid-template-columns: 1fr; }
+            .modal-content { width: 95%; max-height: 90vh; padding: 20px; }
+        }
+
+        /* --- FEEDBACK TATTILE PER MOBILE E DESKTOP --- */
+        .folder-card, .file-card {
+            transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+        }
+        .folder-card:active, .file-card:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        button:active, .btn-action:active {
+            transform: scale(0.92);
+            opacity: 0.8;
+        }
     </style>
 </head>
+
 <body>
-    <!-- PULSANTE MENU HAMBURGER (Mobile) -->
-    <div class="hamburger-menu">
-        <span></span>
-        <span></span>
-        <span></span>
+    <!-- Dedica speciale Massy & Aura -->
+    <div style="text-align: center; margin-top: 15px; margin-bottom: 5px;">
+        <span style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 16px; font-weight: 500; color: #fce4ec; text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.8); letter-spacing: 0.5px;">
+            🐾✨ Sviluppata con amore da Massy e Aura grazie a Gemini AI 🐾✨
+        </span>
     </div>
 
-    <!-- MENU A SCOMPARSA (MOBILE) -->
-    <nav id="mobile-nav" class="mobile-nav">
-        <a href="#" onclick="openTV()">🎵 Musica & TV</a>
-           <!-- NUOVO LINK BILANCIO -->
-    <a href="#" onclick="apriBilancio()">💰 Bilancio Familiare</a>
-</nav>
+    <!-- BARRA DEL BOLLETTINO DEI BAU IN ALTO NEL CIELO (Solo Desktop) -->
+    <div id="bau-meteo-container" class="bau-meteo-bar" onclick="aggiornaBollettinoManuale()" title="Clicca per aggiornare il meteo">
+        <span id="bau-meteo-testo">🐾 Caricamento bollettino dei bau...</span>
+    </div>
 
-        <!-- Altri link verranno aggiunti qui uno alla volta -->
+    <!-- PULSANTE MENU HAMBURGER (Mobile) -->
+    <div class="hamburger-menu">
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- MENU A SCOMPARSA (MOBILE COMPLETO) -->
+    <nav id="mobile-nav" class="mobile-nav">
+        <div id="bau-meteo-mobile" onclick="attivaModalitaScirocco()" style="font-size: 0.85rem; padding: 10px 15px; background: rgba(255,255,255,0.1); border-radius: 12px; margin-bottom: 10px; text-align: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); width: 85%; max-width: 320px;">
+            🐾 Caricamento bollettino...
+        </div>
+        <a href="#" onclick="apriInfoDisco()">💾 Info Disco E:</a>
+        <a href="/esplora">🖼️ Foto & Video</a>
+        <a href="#" onclick="lanciaDownload()">☁️ Scarica i tuoi file</a>
+        <a href="#" onclick="apriBilancio()">💰 Bilancio Familiare</a>
+        <a href="#" onclick="openTV()">🎵 Musica & TV</a>
+        <a href="#" onclick="apriDocMusic()">📂 Documenti & Musica</a>
+        <a href="#" onclick="rigeneraCatalogoWeb()">🔄 Rigenera Catalogo</a>
+        <a href="#" onclick="avviaVisiPics()">🔍 Confronta con VisiPics</a>
     </nav>
 
     <div class="main-layout">
-        <!-- COLONNA SINISTRA (2 Card) -->
         <div class="side-column left">
-            <div class="drive-card c1">
-                <span class="icon"></span>
-                <span class="drive-name">Drive Principale</span>
-                <span class="drive-status">12 GB liberi</span>
+            <div class="drive-card c1" id="card-disco" onclick="apriInfoDisco()">
+                <span class="icon">💾</span>
+                <span class="drive-name">Info Disco E:</span>
+                <span class="drive-status" id="testo-stato-disco">Clicca per dettagli</span>
             </div>
-            <div class="drive-card c2">
-                <span class="icon"></span>
+
+            <div class="drive-card c2" onclick="window.location.href='/esplora'">
+                <span class="icon">🖼️</span>
                 <span class="drive-name">Foto & Video</span>
-                <span class="drive-status">Sincronizzato</span>
+                <span class="drive-status">Esplora Risorse</span>
+            </div>
+
+            <div class="drive-card c7" onclick="lanciaDownload()">
+                <span class="icon">☁️</span>
+                <span class="drive-name">Scarica i tuoi file</span>
+                <span class="drive-status" id="testo-stato-download">Download da Drive</span>
+            </div>
+
+            <div class="drive-card c8" onclick="avviaVisiPics()">
+                <span class="icon">🔍</span>
+                <span class="drive-name">Confronta con VisiPics</span>
+                <span class="drive-status" id="stato-visipics">Cerca foto doppie</span>
             </div>
         </div>
 
-        <!-- CENTRO (Titolo e Foto libera) -->
+        <!-- CENTRO (PULITO E LIBERO PER LO SFONDO) -->
         <div class="center-content">
             <h1>Holly & Rex Drive Manager</h1>
-            <p class="subtitle">I tuoi 5 mondi digitali, custoditi dai bau 🐾</p>
+            <p class="subtitle">🐾 I tuoi mondi digitali, custoditi dai bau 🐾</p>
         </div>
 
-        <!-- COLONNA DESTRA (3 Card) -->
+        <!-- CARD DESTRA -->
         <div class="side-column right">
             <div class="drive-card c3" onclick="apriBilancio()">
                 <span class="icon">💰</span>
                 <span class="drive-name">Bilancio Familiare</span>
                 <span class="drive-status">Gestione spese semplice</span>
-                <span>
             </div>
-           
-            <!-- CARD MUSICA & TV INTERATTIVA -->
-            <div class="drive-card music-tv-card" onclick="openTV()">
-                <span class="card-icon">🎵</span>
-                <h3>Musica & TV</h3>
-                <p id="tv-status">Pronto</p>
+
+            <div class="drive-card c4" onclick="openTV()">
+                <span class="icon">🎵</span>
+                <span class="drive-name">Musica & TV</span>
+                <span class="drive-status" id="tv-status">Il nostro mondo</span>
             </div>
-            <div class="drive-card c5">
-                <span class="icon"></span>
-                <span class="drive-name">Holly & Rex</span>
-                <span class="drive-status">Backup Pet Diary</span>
+
+            <div class="drive-card c6" onclick="apriDocMusic()">
+                <span class="icon">📂</span>
+                <span class="drive-name">Documenti & Musica</span>
+                <span class="drive-status">Libreria Locale</span>
+            </div>
+
+            <div class="drive-card c5" onclick="rigeneraCatalogoWeb()">
+                <span class="icon">🔄</span>
+                <span class="drive-name">Rigenera Catalogo</span>
+                <span class="drive-status" id="stato-rigenera">Aggiorna indici</span>
             </div>
         </div>
     </div>
 
-    <!-- Pulsante fluttuante in basso -->
-    <button class="action-btn">Cerca in tutti i Drive 🔍</button>
+    <!-- MODALE DOCUMENTI & MUSICA -->
+    <div id="modal-doc-music" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">📂 La Tua Libreria</span>
+                <span class="close-modal" onclick="chiudiModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="section-col">
+                    <div class="section-title">📄 Documenti (<span id="count-doc">0</span>)</div>
+                    <div id="list-doc" class="file-list"></div>
+                </div>
+                <div class="section-col">
+                    <div class="section-title">🎵 Musica (<span id="count-music">0</span>)</div>
+                    <div id="list-music" class="file-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <!-- SCRIPT UNIFICATI -->
+    <!-- BADGE AUTENTICAZIONE GOOGLE SOLLEVATO -->
+    <div style="position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 100;">
+        <button id="user-auth-badge" onclick="effettuaLoginGoogle()" style="
+            background: rgba(20, 20, 25, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e0e0e0;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            display: flex; align-items: center; gap: 8px;">
+            <span id="badge-icon">🔑</span>
+            <span id="badge-text">Accedi per Sincronizzare</span>
+        </button>
+    </div>
+
+    <!-- SCRIPT UNIFICATI CON FIREBASE WEB SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAR8NVxtUu5QhlDWd0DXjp1lWV6vLdRM1c",
+            authDomain: "holly-rex-spesa.firebaseapp.com",
+            projectId: "holly-rex-spesa",
+            storageBucket: "holly-rex-spesa.firebasestorage.app",
+            messagingSenderId: "450072023944",
+            appId: "1:450072023944:web:888af5555a5b50c599203d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        window.db = db;
+        window.auth = auth;
+
+        window.effettuaLoginGoogle = async function() {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                alert(`Benvenuto ${result.user.displayName}! Accesso effettuato.`);
+                aggiornaStatoUtenteUI(result.user);
+            } catch (error) {
+                alert("Errore durante l'accesso: " + error.message);
+            }
+        };
+
+        function aggiornaStatoUtenteUI(user) {
+            const badge = document.getElementById('user-auth-badge');
+            if (badge) {
+                if (user) {
+                    badge.innerHTML = `🟢 ${user.email}`;
+                    badge.style.background = 'rgba(76, 175, 80, 0.2)';
+                    badge.style.borderColor = '#4CAF50';
+                } else {
+                    badge.innerHTML = `🔑 Accedi per Sincronizzare`;
+                    badge.style.background = 'rgba(255, 152, 0, 0.2)';
+                    badge.style.borderColor = '#FF9800';
+                }
+            }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            aggiornaStatoUtenteUI(user);
+        });
+    </script>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: LOGICA BOLLETTINO DEI BAU & APP -->
+    <!-- ========================================== -->
     <script>
-        // Funzione Apri TV (Intelligente)
+        function attivaModalitaScirocco() {
+            document.body.classList.toggle('modalita-scirocco');
+            const attiva = document.body.classList.contains('modalita-scirocco');
+            localStorage.setItem('scirocco_manuale', attiva ? '1' : '0');
+        }
+
+        function aggiornaBollettinoManuale() {
+            caricaBollettinoBau(true);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('scirocco_manuale') === '1') {
+                document.body.classList.add('modalita-scirocco');
+            }
+            caricaBollettinoBau();
+        });
+
+        async function caricaBollettinoBau(forzaAggiornamento = false) {
+            const elMeteo = document.getElementById("bau-meteo-testo");
+            const elMeteoMobile = document.getElementById("bau-meteo-mobile");
+            if (!elMeteo) return;
+
+            const ORA_CORRENTE = new Date().getHours();
+            
+            // 1. REGOLA NOTTURNA (23:00 - 07:00)
+            if (ORA_CORRENTE >= 23 || ORA_CORRENTE < 7) {
+                const testoNotte = "🌙 È notte fonda: Rex e Holly russano sul divano e anche il meteo fa la nanna!";
+                elMeteo.innerHTML = testoNotte;
+                if (elMeteoMobile) elMeteoMobile.innerHTML = testoNotte;
+                return;
+            }
+
+            const CACHE_KEY_DATA = "bau_meteo_data";
+            const CACHE_KEY_TIME = "bau_meteo_time";
+            const ORA_ATTUALE = new Date().getTime();
+            const TRE_ORE_MS = 3 * 60 * 60 * 1000;
+
+            let datiSalvati = localStorage.getItem(CACHE_KEY_DATA);
+            let ultimoTempo = localStorage.getItem(CACHE_KEY_TIME);
+
+            if (datiSalvati && ultimoTempo && (ORA_ATTUALE - ultimoTempo < TRE_ORE_MS) && !forzaAggiornamento) {
+                elMeteo.innerHTML = datiSalvati;
+                if (elMeteoMobile) elMeteoMobile.innerHTML = datiSalvati;
+                return;
+            }
+
+            // 2. CHIAMATA DI RETE UNICA (~250 byte per Genova)
+            try {
+                const url = "https://api.open-meteo.com/v1/forecast?latitude=44.4056&longitude=8.9463&current=temperature_2m,precipitation,weather_code,wind_speed_10m";
+                
+                const risposta = await fetch(url);
+                if (!risposta.ok) throw new Error("Errore rete");
+                
+                const data = await risposta.json();
+                const temp = Math.round(data.current.temperature_2m);
+                const pioggia = data.current.precipitation;
+                const vento = Math.round(data.current.wind_speed_10m);
+                const wcode = data.current.weather_code;
+
+                let fraseBau = "";
+
+                if (pioggia > 0.2 || (wcode >= 50 && wcode <= 67) || (wcode >= 80 && wcode <= 82)) {
+                    fraseBau = `🌧️ Genova ${temp}°C • Piove: oggi ci vuole la mantellina per i bau!`;
+                } else if (vento > 30) {
+                    fraseBau = `💨 Genova ${temp}°C • Brrrr che vento (${vento} km/h): copriamoci bene!`;
+                } else if (temp > 27) {
+                    fraseBau = `☀️ Genova ${temp}°C • Fa caldo: ricordati l'acqua fresca per Rex & Holly!`;
+                } else if (temp < 10) {
+                    fraseBau = `❄️ Genova ${temp}°C • Aria frizzante oggi: sciarpa al collo e zampette al caldo!`;
+                } else {
+                    fraseBau = `🐾 Genova ${temp}°C • Cielo tranquillo: i bau approvano la giornata!`;
+                }
+
+                localStorage.setItem(CACHE_KEY_DATA, fraseBau);
+                localStorage.setItem(CACHE_KEY_TIME, ORA_ATTUALE);
+
+                elMeteo.innerHTML = fraseBau;
+                if (elMeteoMobile) elMeteoMobile.innerHTML = fraseBau;
+
+            } catch (err) {
+                // ✨ MODIFICA LING: Fallback Offline Elegante e Poetico
+                if (datiSalvati) {
+                    elMeteo.innerHTML = `${datiSalvati} <span style="opacity:0.6; font-size:0.8em;">(offline)</span>`;
+                    if (elMeteoMobile) elMeteoMobile.innerHTML = elMeteo.innerHTML;
+                } else {
+                    const fallbackTxt = "🐾 I bau sentono l'aria cambiare... (meteo non disponibile)";
+                    elMeteo.innerHTML = fallbackTxt;
+                    if (elMeteoMobile) elMeteoMobile.innerHTML = fallbackTxt;
+                }
+            }
+        }
+
         function openTV() {
             localStorage.setItem('tornaAlDrive', 'true');
-            window.location.href = '../tv-app/index.html?from=drive';
+            window.open('https://hollyandrex-cell.github.io/massy.github.io/tv-app/index.html?from=drive', '_blank');
         }
         function apriBilancio() {
-    // Imposta il flag per tornare indietro (opzionale, ma utile se vuoi uniformità)
-    localStorage.setItem('tornaAlDrive', 'true');
-    
-    // Apre il Bilancio in una NUOVA SCHEDA (fondamentale per domini esterni!)
-    window.open('https://hollyandrex-cell.github.io/massy.github.io/bilancio/bilancio.html?from=drive', '_blank');
-}
+            localStorage.setItem('tornaAlDrive', 'true');
+            window.open('https://hollyandrex-cell.github.io/massy.github.io/bilancio/bilancio.html?from=drive', '_blank');
+        }
 
-        // Gestione Menu Mobile
         const hamburger = document.querySelector('.hamburger-menu');
         const mobileNav = document.getElementById('mobile-nav');
-
-        if(hamburger && mobileNav) {
+        if (hamburger && mobileNav) {
             hamburger.addEventListener('click', () => {
-                hamburger.classList.toggle('active'); 
-                mobileNav.classList.toggle('active'); 
-                document.body.classList.toggle('no-scroll'); 
+                hamburger.classList.toggle('active');
+                mobileNav.classList.toggle('active');
+                document.body.classList.toggle('no-scroll');
             });
-            
-            // Chiudi il menu quando si clicca su un link
             mobileNav.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
                     hamburger.classList.remove('active');
@@ -277,6 +576,218 @@
                 });
             });
         }
+
+        async function apriFileDalServer(percorso) {
+            try {
+                const res = await fetch('http://127.0.0.1:5500/api/apri-file', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ path: percorso })
+                });
+                const data = await res.json();
+                if (data.errore) alert("⚠️ " + data.errore);
+            } catch (e) {
+                alert("⚠️ Server non attivo! Impossibile aprire il file.");
+            }
+        }
+
+        async function apriDocMusic() {
+            const modal = document.getElementById('modal-doc-music');
+            const listDoc = document.getElementById('list-doc');
+            const listMusic = document.getElementById('list-music');
+            const countDoc = document.getElementById('count-doc');
+            const countMusic = document.getElementById('count-music');
+
+            listDoc.innerHTML = '<div style="color:#aaa; text-align:center;">Caricamento...</div>';
+            listMusic.innerHTML = '<div style="color:#aaa; text-align:center;">Caricamento...</div>';
+            modal.style.display = 'flex';
+
+            try {
+                const response = await fetch('/static/catalogo_web.json');
+                if (!response.ok) throw new Error('Catalogo non trovato');
+
+                const dati = await response.json();
+                const docs = dati.filter(i => i.tipo === 'doc');
+                const music = dati.filter(i => i.tipo === 'musica');
+
+                countDoc.innerText = docs.length;
+                countMusic.innerText = music.length;
+
+                listDoc.innerHTML = docs.map(f => `
+                    <div class="file-item" onclick="apriFileDalServer('${f.path.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">
+                        <span class="file-icon">${f.nome.endsWith('.pdf') ? '📕' : '📘'}</span>
+                        <div class="file-info">
+                            <span class="file-name">${f.nome}</span>
+                            <span class="file-meta">${f.cartella || 'Generale'}</span>
+                        </div>
+                    </div>
+                `).join('') || '<div style="color:#666;">Nessun documento trovato.</div>';
+
+                listMusic.innerHTML = music.map(f => `
+                    <div class="file-item" onclick="apriFileDalServer('${f.path.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')">
+                        <span class="file-icon">🎶</span>
+                        <div class="file-info">
+                            <span class="file-name">${f.nome.replace(/\.[^/.]+$/, "")}</span>
+                            <span class="file-meta">${f.cartella || 'Generale'}</span>
+                        </div>
+                    </div>
+                `).join('') || '<div style="color:#666;">Nessun brano trovato.</div>';
+
+            } catch (e) {
+                listDoc.innerHTML = `<div style="color:#ff6b6b;">Errore: ${e.message}</div>`;
+                listMusic.innerHTML = '';
+            }
+        }
+
+        function chiudiModal() {
+            document.getElementById('modal-doc-music').style.display = 'none';
+        }
+
+        document.getElementById('modal-doc-music').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-doc-music') chiudiModal();
+        });
+
+        async function lanciaDownload() {
+            const statoDownload = document.getElementById('testo-stato-download');
+            if (statoDownload) statoDownload.innerText = "Download in corso...";
+
+            try {
+                const res = await fetch('http://127.0.0.1:5500/api/avvia-download', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    statoDownload.innerText = "Sincronizzato";
+                    alert("☁️ Download da Google Drive completato con successo!");
+                } else {
+                    statoDownload.innerText = "Errore download";
+                    alert("⚠️ " + (data.errore || "Errore durante il download"));
+                }
+            } catch (e) {
+                statoDownload.innerText = "Server spento 😴";
+                alert("⚠️ Impossibile contattare il server per avviare il download.");
+            }
+        }
+
+        async function apriInfoDisco() {
+            const statoEl = document.getElementById('testo-stato-disco');
+            if (!statoEl) return;
+            statoEl.innerText = "Connessione...";
+            try {
+                const response = await fetch('http://127.0.0.1:5500/api/disk-info');
+                if (!response.ok) throw new Error("Server non risponde");
+                const data = await response.json();
+                if (data.errore) { statoEl.innerText = "Errore: " + data.errore; return; }
+
+                statoEl.innerText = `${data.libero_gb} GB liberi`;
+
+                alert(
+                    `💾 REPORT DISCO E:\n\n` +
+                    `• Spazio Totale: ${data.totale_gb} GB\n` +
+                    `• Spazio Usato: ${data.usato_gb} GB (${data.percentuale_usata}%)\n` +
+                    `• Spazio Libero: ${data.libero_gb} GB\n` +
+                    `• Cartelle indicizzate: ${data.num_cartelle}\n` +
+                    `• File totali: ${data.num_file}\n` +
+                    `• Ultimo aggiornamento: ${data.ultimo_aggiornamento}`
+                );
+            } catch (e) {
+                statoEl.innerText = "Server spento 😴";
+            }
+        }
+
+        async function rigeneraCatalogoWeb() {
+            const stato = document.getElementById('stato-rigenera');
+            if (stato) stato.innerText = "Rigenerazione...";
+            try {
+                if (!window.auth.currentUser) {
+                    if (stato) stato.innerText = "Accesso richiesto...";
+                    await window.effettuaLoginGoogle();
+                    if (!window.auth.currentUser) {
+                        if (stato) stato.innerText = "Non connesso";
+                        alert("⚠️ Devi effettuare l'accesso con Google per sincronizzare il catalogo.");
+                        return;
+                    }
+                }
+
+                const res = await fetch('http://127.0.0.1:5500/api/rigenera-catalogo', { method: 'POST' });
+                const data = await res.json();
+                
+                if (data.success) {
+                    if (stato) stato.innerText = "Invio a Cloud...";
+                    const catRes = await fetch('/static/catalogo_light.json');
+                    const catalogoData = await catRes.json();
+
+                    const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+                    const docRef = doc(window.db, 'liste', 'catalogo-foto');
+                    await setDoc(docRef, {
+                        items: catalogoData,
+                        ultimoAggiornamento: new Date().toISOString()
+                    });
+
+                    if (stato) stato.innerText = "Aggiornato!";
+                    alert("✅ Catalogo light rigenerato e sincronizzato su Firebase con successo!");
+                } else {
+                    if (stato) stato.innerText = "Errore";
+                    alert("⚠️ " + data.errore);
+                }
+            } catch (e) {
+                if (stato) stato.innerText = "Errore";
+                alert("⚠️ Errore durante la sincronizzazione: " + e.message);
+            }
+        }
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/serviceworker.js')
+            .then(() => console.log('SW registrato con successo'))
+            .catch(err => console.error('Errore SW:', err));
+        }
+
+        async function avviaVisiPics() {
+            const stato = document.getElementById('stato-visipics');
+            if (stato) stato.innerText = "Avvio in corso...";
+            try {
+                const res = await fetch('http://127.0.0.1:5500/api/avvia-visipics', { method: 'POST' });
+                const data = await res.json();
+                if (data.success) {
+                    if (stato) stato.innerText = "VisiPics aperto!";
+                    setTimeout(() => { if (stato) stato.innerText = "Cerca foto doppie"; }, 4000);
+                } else {
+                    if (stato) stato.innerText = "Errore";
+                    alert("⚠️ " + (data.errore || "Impossibile avviare VisiPics"));
+                }
+            } catch (e) {
+                if (stato) stato.innerText = "Server spento 😴";
+                alert("⚠️ Server non attivo!");
+            }
+        }
+
+        setInterval(async () => {
+            try {
+                const res = await fetch('http://127.0.0.1:5500/api/check-modifiche');
+                const data = await res.json();
+                if (data.modificato) {
+                    const cardRigenera = document.querySelector('.c5');
+                    const statoRigenera = document.getElementById('stato-rigenera');
+                    if (cardRigenera && statoRigenera) {
+                        cardRigenera.style.background = 'rgba(255, 107, 107, 0.3)';
+                        cardRigenera.style.borderColor = '#ff6b8a';
+                        statoRigenera.innerText = "⚠️ RIGENERA CATALOGO!";
+                    }
+                }
+            } catch (e) {}
+        }, 5000);
     </script>
+    <script>
+        function lanciaDownload() {
+            if (confirm("Vuoi scaricare TUTTI gli account in blocco?\n\n(Clicca 'Annulla' se vuoi sceglierne uno specifico)")) {
+                // Avvia il download di tutti gli account
+                window.location.href = "/avvia_download_tutti";
+            } else {
+                // Chiede quale account specifico scaricare
+                let account = prompt("Scrivi il nome esatto dell'account da scaricare (es. acc_01_tariffazione):");
+                if (account) {
+                    window.location.href = "/avvia_download?account=" + account;
+                }
+            }
+        }
+        </script>
 </body>
 </html>
