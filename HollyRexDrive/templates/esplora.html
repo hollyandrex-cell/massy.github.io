@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="apple-touch-icon" sizes="192x192" href="/static/bau-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/bau-192x192.png">
+    <link rel="shortcut icon" href="/static/bau-192x192.png">
+    <title>Holly & Rex - Esplora Risorse</title>
+
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('/static/sfondo-bau.jpg') no-repeat center center fixed;
+            background-size: cover; color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+        }
+        header {
+            width: 100%; padding: 20px; display: flex; justify-content: space-between; align-items: center;
+            background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-sizing: border-box;
+        }
+        .btn-action {
+            background: rgba(255, 255, 255, 0.15); color: white; border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px; border-radius: 10px; text-decoration: none; font-weight: 600; cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-action:hover { background: rgba(255, 255, 255, 0.3); }
+        
+        .container { width: 90%; max-width: 1200px; margin: 20px auto; flex: 1; }
+
+        .navigation-bar {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 20px; background: rgba(0, 0, 0, 0.3); padding: 10px 15px; border-radius: 10px;
+        }
+
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Card per le Cartelle */
+        .folder-card {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .folder-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.22);
+        }
+        .folder-icon { font-size: 2.5rem; margin-bottom: 10px; }
+        .folder-title { font-weight: bold; font-size: 1.05rem; word-break: break-word; }
+        .folder-count { font-size: 0.8rem; opacity: 0.8; margin-top: 5px; }
+
+        /* Card per i File/Foto */
+        .file-card {
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+        }
+        .file-thumb {
+            width: 100%; height: 120px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;
+            background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center; font-size: 2rem;
+        }
+        .file-name { font-size: 0.85rem; word-break: break-all; margin: 0; }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+
+    <style>
+        .modal-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95); z-index: 1000; justify-content: center; align-items: center;
+            flex-direction: column; backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            max-width: 90%; max-height: 80vh; border-radius: 8px; box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            object-fit: contain;
+        }
+        .modal-caption {
+            color: #fff; margin-top: 15px; font-size: 1.1rem; text-align: center; word-break: break-all; padding: 0 20px;
+        }
+        .modal-close {
+            position: absolute; top: 20px; right: 30px; font-size: 2.5rem; color: #fff; cursor: pointer; background: none; border: none;
+            z-index: 1001;
+        }
+        /* --- FEEDBACK TATTILE PER MOBILE E DESKTOP --- */
+
+/* Per le card delle cartelle e file */
+.folder-card, .file-card {
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.folder-card:active, 
+.file-card:active {
+    transform: scale(0.96); /* Leggero rimpicciolimento = sensazione di pressione */
+    background: rgba(255, 255, 255, 0.25); /* Schiarisce leggermente il vetro */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4); /* Ombra più morbida e vicina */
+}
+
+/* Per i pulsanti (come ✏️ modifica o bottoni azione) */
+button:active, .btn-action:active {
+    transform: scale(0.92);
+    opacity: 0.8;
+}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>🖼️ Esplora Risorse (Foto & Video)</h2>
+        <a href="/" class="btn-action">🏠 Torna alla Home</a>
+    </header>
+
+    <div class="container">
+        <div class="navigation-bar">
+            <h3 id="current-title">📁 Cartelle Archivio</h3>
+            <button id="btn-back" class="btn-action" style="display: none;">⬅️ Torna Indietro</button>
+        </div>
+
+        <div id="grid-container" class="file-grid">
+            <p>Caricamento in corso...</p>
+        </div>
+    </div>
+
+    <script>
+        let tuttiIFiles = [];
+        let cartelleRaggruppate = {};
+        let cartellaCorrente = null;
+        let ricercaAttiva = false;
+    
+        async function caricaDati() {
+            try {
+                console.log("🐾 Caricamento catalogo in corso...");
+                let response = await fetch('/api/files');
+                let data = await response.json();
+                
+                tuttiIFiles = Array.isArray(data) ? data : (data.files || []);
+                console.log(`📦 Catalogo caricato: ${tuttiIFiles.length} elementi totali.`);
+    
+                let fotoVideo = tuttiIFiles.filter(file => {
+                    let tipo = file.tipo ? file.tipo.toLowerCase() : '';
+                    let cartella = file.cartella ? file.cartella.toLowerCase() : '';
+                    let percorso = file.path ? file.path.toLowerCase() : '';
+    
+                    if (tipo === 'musica' || tipo === 'doc') return false;
+                    if (cartella === 'musica' || percorso.includes('/musica/')) return false;
+                    return true;
+                });
+    
+                cartelleRaggruppate = {};
+                fotoVideo.forEach(file => {
+                // Trasforma il nome cartella in minuscolo per unificare "Molly" e "molly"
+                let nomeGrezzo = (file.cartella || "Generale").trim();
+                let nomeCartella = nomeGrezzo.toLowerCase();
+    
+                if (!cartelleRaggruppate[nomeCartella]) {
+                cartelleRaggruppate[nomeCartella] = [];
+                }
+                cartelleRaggruppate[nomeCartella].push(file);
+                });
+    
+                mostraCartelle();
+    
+            } catch (error) {
+                console.error("❌ Errore di caricamento:", error);
+                document.getElementById('grid-container').innerHTML = '<p>Errore di connessione al server.</p>';
+            }
+        }
+    
+        function mostraCartelle() {
+            let container = document.getElementById('grid-container');
+            container.innerHTML = '';
+            cartellaCorrente = null;
+            ricercaAttiva = false;
+    
+            document.getElementById('current-title').innerText = '📁 Cartelle Archivio';
+            document.getElementById('btn-back').style.display = 'none';
+            document.getElementById('btn-back').onclick = mostraCartelle;
+    
+            let chiaviCartelle = Object.keys(cartelleRaggruppate);
+    
+            if (chiaviCartelle.length === 0) {
+                container.innerHTML = '<p>Nessuna cartella di foto o video trovata.</p>';
+                return;
+            }
+    
+            chiaviCartelle.forEach(nomeCartella => {
+                let numElementi = cartelleRaggruppate[nomeCartella].length;
+                let card = document.createElement('div');
+                card.className = 'folder-card';
+                card.onclick = () => apriCartella(nomeCartella);
+    
+                card.innerHTML = `
+                    <div class="folder-icon">📁</div>
+                    <div class="folder-title">${nomeCartella}</div>
+                    <div class="folder-count">${numElementi} elementi</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+    
+        function apriCartella(nomeCartella) {
+            let container = document.getElementById('grid-container');
+            container.innerHTML = '';
+            cartellaCorrente = nomeCartella;
+            ricercaAttiva = false;
+    
+            document.getElementById('current-title').innerText = `📂 ${nomeCartella}`;
+            document.getElementById('btn-back').style.display = 'inline-block';
+            document.getElementById('btn-back').onclick = mostraCartelle;
+    
+            let fileDellaCartella = cartelleRaggruppate[nomeCartella] || [];
+            disegnaGriglia(fileDellaCartella); // Passiamo solo la lista, niente query
+        }
+    
+        // FUNZIONE UNIVERSALE PER DISEGNARE LE CARD CON MESSAGGI AMICHEVOLI 🐾
+        function disegnaGriglia(listaFile, queryOriginale = "") {
+            let container = document.getElementById('grid-container');
+            container.innerHTML = '';
+    
+            if (listaFile.length === 0) {
+                // Messaggi amichevoli in base alla situazione
+                let messaggio = "";
+                if (queryOriginale) {
+                    messaggio = `Ops! 🐾 Non ho trovato nulla per "<b>${queryOriginale}</b>".<br>Proviamo con altre parole o controlliamo i tag?`;
+                } else {
+                    messaggio = "Questa cartella è vuota... forse Rex ha nascosto tutto qui? 🐶";
+                }
+                
+                container.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #f8d59e; font-size: 1.1rem; line-height: 1.6;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🕵️‍♂️</div>
+                        ${messaggio}
+                    </div>
+                `;
+                return;
+            }
+    
+            listaFile.forEach(file => {
+                let card = document.createElement('div');
+                card.className = 'file-card';
+                card.style.cursor = 'pointer';
+                
+                let nomeFile = file.nome || "Elemento";
+                let filePath = file.path || "";
+                let isVideo = nomeFile.endsWith('.mp4') || nomeFile.endsWith('.avi') || nomeFile.endsWith('.mov');
+                
+                let thumbContent = isVideo 
+                    ? `<div class="file-thumb" style="font-size: 2.5rem;">🎬</div>`
+                    : `<img class="file-thumb" src="/api/image?path=${encodeURIComponent(filePath)}" loading="lazy" onerror="this.parentElement.innerHTML='🖼️'">`;
+    
+                let safeNome = nomeFile.replace(/'/g, "\\'");
+                let safeTags = (file.tags || '').replace(/'/g, "\\'");
+                let safeCartella = (file.cartella || "Generale").replace(/'/g, "\\'");
+    
+                card.innerHTML = `
+                    <button title="Modifica metadata" style="position: absolute; top: 10px; right: 10px; z-index: 10; background: rgba(0,0,0,0.6); border: none; color: white; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center;" onclick="event.stopPropagation(); apriModaleModifica('${filePath}', '${safeNome}', '${safeTags}', '${safeCartella}')">✏️</button>
+                    ${thumbContent}
+                    <div class="file-name">${nomeFile}</div>
+                `;
+    
+                card.onclick = () => apriImmagineInGrande(filePath, nomeFile, isVideo);
+                container.appendChild(card);
+            });
+        }
+    
+        function apriImmagineInGrande(path, nome, isVideo) {
+            let modal = document.getElementById('image-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'image-modal';
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <button class="modal-close" onclick="chiudiModale()">&times;</button>
+                    <div id="modal-body" style="display: flex; justify-content: center; align-items: center; min-height: 300px; width: 100%;">
+                        <div id="loading-spinner" style="color: #f8d59e; font-size: 1.2rem; animation: pulse 1.5s infinite;">
+                            🐾 Caricamento immagine...
+                        </div>
+                    </div>
+                    <div id="modal-caption" class="modal-caption"></div>
+                `;
+                document.body.appendChild(modal);
+            }
+    
+            let modalBody = document.getElementById('modal-body');
+            let modalCaption = document.getElementById('modal-caption');
+            
+            modalBody.innerHTML = `<div id="loading-spinner" style="color: #f8d59e; font-size: 1.2rem; animation: pulse 1.5s infinite;">🐾 Caricamento immagine...</div>`;
+            modalCaption.innerText = nome;
+            modal.style.display = 'flex';
+    
+            if (isVideo) {
+                modalBody.innerHTML = `<video class="modal-content" controls autoplay src="/api/image?path=${encodeURIComponent(path)}"></video>`;
+            } else {
+                let img = new Image();
+                img.className = 'modal-content';
+                img.src = "/api/image?path=" + encodeURIComponent(path);
+                
+                img.onload = function() {
+                    modalBody.innerHTML = '';
+                    modalBody.appendChild(img);
+                };
+                
+                img.onerror = function() {
+                    modalBody.innerHTML = '<div style="color: white; font-size: 1.2rem;">⚠️ Errore nel caricare l\'immagine</div>';
+                };
+            }
+        }
+    
+        function chiudiModale() {
+            let modal = document.getElementById('image-modal');
+            if (modal) {
+                modal.style.display = 'none';
+                let modalBody = document.getElementById('modal-body');
+                if (modalBody) modalBody.innerHTML = '';
+            }
+        }
+    
+        function apriModaleModifica(path, nome, tags, cartellaVirtuale) {
+            let modal = document.getElementById('edit-modal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'edit-modal';
+                modal.className = 'modal-overlay';
+                modal.innerHTML = `
+                    <div style="background: #2b2b2b; padding: 30px; border-radius: 12px; width: 400px; color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 15px;">
+                        <h3 style="margin: 0 0 10px 0; color: #ff9800;">✏️ Modifica Metadata</h3>
+                        <label>Nome File Virtuale:</label>
+                        <input type="text" id="edit-nome" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #1a1a1a; color: white;">
+                        
+                        <label>Tag (es. rex, mare, giochi):</label>
+                        <input type="text" id="edit-tags" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #1a1a1a; color: white;">
+                        
+                        <label>Cartella Virtuale:</label>
+                        <input type="text" id="edit-cartella" style="padding: 8px; border-radius: 4px; border: 1px solid #555; background: #1a1a1a; color: white;">
+                        
+                        <input type="hidden" id="edit-path">
+                        
+                        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
+                            <button onclick="chiudiModaleModifica()" style="padding: 8px 15px; background: #555; border: none; color: white; border-radius: 4px; cursor: pointer;">Annulla</button>
+                            <button onclick="salvaMetadata()" style="padding: 8px 15px; background: #4CAF50; border: none; color: white; border-radius: 4px; cursor: pointer; font-weight: bold;">Salva ✨</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+    
+            document.getElementById('edit-path').value = path;
+            document.getElementById('edit-nome').value = nome;
+            document.getElementById('edit-tags').value = tags;
+            document.getElementById('edit-cartella').value = cartellaVirtuale;
+    
+            modal.style.display = 'flex';
+        }
+    
+        function chiudiModaleModifica() {
+            let modal = document.getElementById('edit-modal');
+            if (modal) modal.style.display = 'none';
+        }
+    
+        function salvaMetadata() {
+            let path = document.getElementById('edit-path').value;
+            let nome = document.getElementById('edit-nome').value;
+            let tags = document.getElementById('edit-tags').value;
+            let cartella = document.getElementById('edit-cartella').value.trim().toLowerCase();
+    
+            fetch('/api/update-metadata', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ path, nome, tags, cartella })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    chiudiModaleModifica();
+                    location.reload();
+                } else {
+                    alert('Errore durante il salvataggio: ' + data.errore);
+                }
+            })
+            .catch(err => console.error('Errore:', err));
+        }
+    
+        // FUNZIONE RICERCA CON TASTO "VAI", CONTATORE E MESSAGGI AMICHEVOLI 🐾
+        function eseguiRicerca() {
+            const queryRaw = document.getElementById('inputRicerca').value.trim();
+            
+            if (!queryRaw) {
+                resettaVistaDopoRicerca();
+                return;
+            }
+    
+            // Chiudiamo la modale automaticamente dopo aver premuto Cerca
+            document.getElementById('modal-ricerca').style.display = 'none';
+            
+            // Spezziamo la frase in parole singole
+            const paroleChiave = queryRaw.toLowerCase().split(/\s+/).filter(p => p.length > 0);
+            
+            ricercaAttiva = true;
+            
+            // Filtriamo i risultati
+            const risultati = tuttiIFiles.filter(file => {
+                const testoCompleto = [
+                    file.nome || "",
+                    file.tags || "",
+                    file.cartella || ""
+                ].join(" ").toLowerCase();
+                
+                return paroleChiave.every(parola => testoCompleto.includes(parola));
+            });
+
+            // Aggiorniamo la barra in alto CON IL CONTATORE
+            if (risultati.length > 0) {
+                document.getElementById('current-title').innerText = `🔍 Risultati per "${queryRaw}" (${risultati.length} trovati)`;
+            } else {
+                document.getElementById('current-title').innerText = `🔍 Ricerca per "${queryRaw}"`;
+            }
+    
+            document.getElementById('btn-back').style.display = 'inline-block';
+            document.getElementById('btn-back').innerText = '⬅️ Esci dalla ricerca';
+            document.getElementById('btn-back').onclick = resettaVistaDopoRicerca;
+    
+            console.log(`✅ Trovati ${risultati.length} risultati per "${queryRaw}"`);
+            disegnaGriglia(risultati, queryRaw); // Passiamo la query per il messaggio personalizzato
+        }
+    
+        function toggleRicerca() {
+            const modal = document.getElementById('modal-ricerca');
+            const input = document.getElementById('inputRicerca');
+            
+            if (modal.style.display === 'none' || modal.style.display === '') {
+                modal.style.display = 'flex';
+                input.value = ""; // Pulisce sempre quando apri
+                setTimeout(() => input.focus(), 100);
+            } else {
+                modal.style.display = 'none';
+                if (ricercaAttiva) resettaVistaDopoRicerca();
+            }
+        }
+        
+        function resettaVistaDopoRicerca() {
+            console.log("🔄 Reset vista ricerca");
+            ricercaAttiva = false;
+            document.getElementById('inputRicerca').value = "";
+            document.getElementById('btn-back').onclick = mostraCartelle;
+            
+            if (cartellaCorrente) {
+                apriCartella(cartellaCorrente);
+            } else {
+                mostraCartelle();
+            }
+        }
+    
+        // Avvio iniziale
+        caricaDati();
+    </script>
+
+<!-- Assistente Cagnolino di Ricerca -->
+<div id="cagnolino-ricerca-container" onclick="toggleRicerca()" style="position: fixed; bottom: 15px; left: 15px; z-index: 9999; cursor: pointer; display: flex; align-items: center; gap: 10px;">
+    <div style="font-size: 2.5rem; background: rgba(10, 12, 20, 0.85); padding: 8px 12px; border-radius: 50%; border: 2px solid #f8d59e; box-shadow: 0 4px 15px rgba(0,0,0,0.5); animation: bounce 1.5s infinite;">
+        🐶
+    </div>
+    <div id="fumetto-cagnolino" style="background: rgba(10, 12, 20, 0.9); color: #f8d59e; padding: 8px 14px; border-radius: 15px; border: 1px solid #f8d59e; font-size: 0.95rem; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.4); backdrop-filter: blur(5px);">
+        TI AIUTO A CERCARE QUALCOSA? 🐾
+    </div>
+</div>
+
+<!-- MODALE RICERCA CON REX ASSISTENTE -->
+<div id="modal-ricerca" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(5px); z-index: 10000; align-items: center; justify-content: center;">
+    <div class="search-modal-box">
+        <span onclick="toggleRicerca()" class="close-search">&times;</span>
+        
+        <!-- CONTENITORE REX + INPUT -->
+        <div class="rex-input-wrapper">
+            <div class="rex-video-circle">
+                <video id="rex-loop" autoplay loop muted playsinline poster="/static/bau-192x192.png">
+                    <source src="/static/rex_search_loop.webm" type="video/webm">
+                </video>
+            </div>
+            
+            <input type="text" id="inputRicerca" placeholder="🐾 Cosa cerchiamo oggi?" 
+                   onkeydown="if(event.key === 'Enter') eseguiRicerca()" 
+                   class="search-field">
+                   
+            <button onclick="eseguiRicerca()" class="search-btn-action">
+                Cerca 🐾
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- STILI SPECIFICI PER REX NELLA MODALE -->
+<style>
+    .search-modal-box {
+        background: #1a1c23; border: 2px solid #f8d59e; border-radius: 20px; 
+        padding: 25px; width: 90%; max-width: 450px; text-align: center; 
+        box-shadow: 0 10px 30px rgba(0,0,0,0.8); position: relative;
+    }
+    
+    .close-search {
+        position: absolute; top: 10px; right: 15px; color: #f8d59e; 
+        font-size: 1.5rem; cursor: pointer; font-weight: bold;
+    }
+    
+    /* Wrapper che tiene Rex e Input insieme */
+    .rex-input-wrapper {
+        display: flex; align-items: center; gap: 12px; margin-top: 10px;
+    }
+    
+    /* Cerchio Video Rex */
+    .rex-video-circle {
+        width: 48px; height: 48px; min-width: 48px; border-radius: 50%;
+        overflow: hidden; border: 2px solid rgba(248, 213, 158, 0.5);
+        background: #0a0c14; transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    
+    .rex-video-circle video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    
+    /* Stato Attivo: Rex si illumina quando digiti */
+    .rex-video-circle.active {
+        transform: scale(1.15);
+        border-color: #f8d59e;
+        box-shadow: 0 0 15px rgba(248, 213, 158, 0.6);
+    }
+    
+    /* Campo Input */
+    .search-field {
+        flex: 1; padding: 12px 15px; border-radius: 10px; 
+        border: 1px solid #f8d59e; background: #0a0c14; color: white; 
+        font-size: 1rem; outline: none; transition: border-color 0.3s;
+    }
+    .search-field:focus { border-color: #fff; }
+    
+    /* Bottone Cerca */
+    .search-btn-action {
+        padding: 12px 18px; border-radius: 10px; border: none; 
+        background: #f8d59e; color: #1a1c23; font-weight: bold; 
+        cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .search-btn-action:hover { background: #fff; transform: translateY(-2px); }
+    
+    /* Mobile: Rex va sopra l'input per risparmiare spazio orizzontale */
+    @media (max-width: 480px) {
+        .rex-input-wrapper { flex-direction: column; gap: 10px; }
+        .rex-video-circle { width: 56px; height: 56px; }
+        .search-field { width: 100%; box-sizing: border-box; }
+        .search-btn-action { width: 100%; }
+    }
+</style>
+
+<!-- SCRIPT INTERATTIVITÀ REX -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('inputRicerca');
+    const rexCircle = document.querySelector('.rex-video-circle');
+    
+    if(input && rexCircle) {
+        // Rex si sveglia quando clicchi o digiti
+        input.addEventListener('focus', () => rexCircle.classList.add('active'));
+        input.addEventListener('input', () => {
+            if(input.value.length > 0) rexCircle.classList.add('active');
+            else rexCircle.classList.remove('active');
+        });
+        
+        // Rex si rilassa quando esci dal campo vuoto
+        input.addEventListener('blur', () => {
+            if(input.value.trim() === '') rexCircle.classList.remove('active');
+        });
+    }
+});
+</script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/serviceworker.js')
+        .then(() => console.log('SW registrato con successo'))
+        .catch(err => console.error('Errore SW:', err));
+    }
+  </script>
+</body>
+</html>
