@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
-    <!-- FAVICON E MANIFEST -->
-    <link rel="apple-touch-icon" sizes="192x192" href="/static/bau-192x192.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/static/bau-192x192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="/static/bau-512x512.png">
-    <link rel="manifest" href="/static/manifest.json">
-    <link rel="shortcut icon" href="/static/bau-192x192.png">
+    <!-- FAVICON E MANIFEST (Percorsi Relativi per GitHub Pages) -->
+    <link rel="apple-touch-icon" sizes="192x192" href="static/bau-192x192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="static/bau-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="static/bau-512x512.png">
+    <link rel="manifest" href="static/manifest.json">
+    <link rel="shortcut icon" href="static/bau-192x192.png">
     <title>Holly & Rex - Multi Drive Manager</title>
 
     <meta name="description" content="Holly & Rex Drive Manager: I tuoi mondi digitali custoditi dai bau.">
@@ -21,14 +21,15 @@
             margin: 0; padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
+            /* Percorso relativo per lo sfondo */
             background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.75) 100%),
-                url('/static/sfondo-bau.jpg');
+                url('static/sfondo-bau.jpg');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
             color: white;
             overflow-x: hidden;
-            transition: background 0.8s ease; /* Transizione dolce per lo Scirocco */
+            transition: background 0.8s ease;
         }
 
         .main-layout {
@@ -53,7 +54,7 @@
             text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
         }
 
-        /* --- BOLLETTINO DEI BAU (IN ALTO NEL CIELO SU DESKTOP) --- */
+        /* --- BOLLETTINO DEI BAU --- */
         .bau-meteo-bar {
             text-align: center;
             font-family: inherit;
@@ -72,8 +73,6 @@
             transition: all 0.3s ease;
             box-shadow: 0 2px 8px rgba(0,0,0,0.25);
             user-select: none;
-            
-            /* ✨ MODIFICA LING: Animazione fluttuante e contrasto dinamico */
             animation: floatBau 6s ease-in-out infinite;
             border-left: 3px solid rgba(255, 183, 77, 0.6);
             text-shadow: 0 1px 3px rgba(0,0,0,0.8); 
@@ -90,13 +89,13 @@
             transform: translateY(-1px);
         }
 
-        /* ✨ MODIFICA LING: Modalità Scirocco Zen (Preserva i colori dei bau!) */
+        /* Modalità Scirocco Zen */
         body.modalita-scirocco {
             background: radial-gradient(circle at center, rgba(255, 160, 80, 0.15) 0%, rgba(180, 90, 40, 0.6) 100%),
-                        url('/static/sfondo-bau.jpg');
+                        url('static/sfondo-bau.jpg');
+            transition: background 0.8s ease;
         }
 
-        /* Overlay caldo impercettibile che non tocca le foto */
         body.modalita-scirocco::before {
             content: '';
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -133,8 +132,6 @@
             text-align: center;
             cursor: pointer;
             transition: all 0.3s ease;
-            
-            /* ✨ MODIFICA LING: Luce interna zen per profondità costante */
             box-shadow: 
                 0 8px 32px 0 rgba(0, 0, 0, 0.3),
                 inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -185,12 +182,13 @@
                 width: 100%; height: 100vh; background: rgba(10, 12, 20, 0.95);
                 backdrop-filter: blur(20px); flex-direction: column;
                 justify-content: center; align-items: center; z-index: 1000;
-                padding: 55px 20px 20px 0px !important;  transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding: 55px 20px 20px 0px !important;  
+                transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
                 overflow-y: auto;
             }
             #bau-meteo-mobile {
-                margin-bottom: 20px !important; /* Spazio tra meteo e primo link */
-                margin-top: 10px !important;   /* Opzionale: dà un po' di aria anche sopra */
+                margin-bottom: 20px !important;
+                margin-top: 10px !important;   
             }
             .mobile-nav.active { left: 0; }
             .mobile-nav a {
@@ -251,7 +249,7 @@
             .modal-content { width: 95%; max-height: 90vh; padding: 20px; }
         }
 
-        /* --- FEEDBACK TATTILE PER MOBILE E DESKTOP --- */
+        /* --- FEEDBACK TATTILE --- */
         .folder-card, .file-card {
             transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
         }
@@ -275,7 +273,7 @@
         </span>
     </div>
 
-    <!-- BARRA DEL BOLLETTINO DEI BAU IN ALTO NEL CIELO (Solo Desktop) -->
+    <!-- BARRA DEL BOLLETTINO DEI BAU -->
     <div id="bau-meteo-container" class="bau-meteo-bar" onclick="aggiornaBollettinoManuale()" title="Clicca per aggiornare il meteo">
         <span id="bau-meteo-testo">🐾 Caricamento bollettino dei bau...</span>
     </div>
@@ -291,7 +289,8 @@
             🐾 Caricamento bollettino...
         </div>
         <a href="#" onclick="apriInfoDisco()">💾 Info Disco E:</a>
-        <a href="/esplora">🖼️ Foto & Video</a>
+        <!-- Percorso relativo per esplora -->
+        <a href="templates/esplora.html">🖼️ Foto & Video</a>
         <a href="#" onclick="lanciaDownload()">☁️ Scarica i tuoi file</a>
         <a href="#" onclick="apriBilancio()">💰 Bilancio Familiare</a>
         <a href="#" onclick="openTV()">🎵 Musica & TV</a>
@@ -308,7 +307,7 @@
                 <span class="drive-status" id="testo-stato-disco">Clicca per dettagli</span>
             </div>
 
-            <div class="drive-card c2" onclick="window.location.href='/esplora'">
+            <div class="drive-card c2" onclick="window.location.href='templates/esplora.html'">
                 <span class="icon">🖼️</span>
                 <span class="drive-name">Foto & Video</span>
                 <span class="drive-status">Esplora Risorse</span>
@@ -327,7 +326,7 @@
             </div>
         </div>
 
-        <!-- CENTRO (PULITO E LIBERO PER LO SFONDO) -->
+        <!-- CENTRO -->
         <div class="center-content">
             <h1>Holly & Rex Drive Manager</h1>
             <p class="subtitle">🐾 I tuoi mondi digitali, custoditi dai bau 🐾</p>
@@ -381,7 +380,7 @@
         </div>
     </div>
 
-    <!-- BADGE AUTENTICAZIONE GOOGLE SOLLEVATO -->
+    <!-- BADGE AUTENTICAZIONE GOOGLE -->
     <div style="position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 100;">
         <button id="user-auth-badge" onclick="effettuaLoginGoogle()" style="
             background: rgba(20, 20, 25, 0.7);
@@ -455,9 +454,7 @@
         });
     </script>
 
-    <!-- ========================================== -->
-    <!-- JAVASCRIPT: LOGICA BOLLETTINO DEI BAU & APP -->
-    <!-- ========================================== -->
+    <!-- JAVASCRIPT: LOGICA APP -->
     <script>
         function attivaModalitaScirocco() {
             document.body.classList.toggle('modalita-scirocco');
@@ -483,7 +480,6 @@
 
             const ORA_CORRENTE = new Date().getHours();
             
-            // 1. REGOLA NOTTURNA (23:00 - 07:00)
             if (ORA_CORRENTE >= 23 || ORA_CORRENTE < 7) {
                 const testoNotte = "🌙 È notte fonda: Rex e Holly russano sul divano e anche il meteo fa la nanna!";
                 elMeteo.innerHTML = testoNotte;
@@ -505,7 +501,6 @@
                 return;
             }
 
-            // 2. CHIAMATA DI RETE UNICA (~250 byte per Genova)
             try {
                 const url = "https://api.open-meteo.com/v1/forecast?latitude=44.4056&longitude=8.9463&current=temperature_2m,precipitation,weather_code,wind_speed_10m";
                 
@@ -539,7 +534,6 @@
                 if (elMeteoMobile) elMeteoMobile.innerHTML = fraseBau;
 
             } catch (err) {
-                // ✨ MODIFICA LING: Fallback Offline Elegante e Poetico
                 if (datiSalvati) {
                     elMeteo.innerHTML = `${datiSalvati} <span style="opacity:0.6; font-size:0.8em;">(offline)</span>`;
                     if (elMeteoMobile) elMeteoMobile.innerHTML = elMeteo.innerHTML;
@@ -577,6 +571,8 @@
             });
         }
 
+        // Nota: Le funzioni che chiamano il server locale (127.0.0.1:5500) 
+        // non funzioneranno su GitHub Pages, ma è normale!
         async function apriFileDalServer(percorso) {
             try {
                 const res = await fetch('http://127.0.0.1:5500/api/apri-file', {
@@ -603,7 +599,8 @@
             modal.style.display = 'flex';
 
             try {
-                const response = await fetch('/static/catalogo_web.json');
+                // Percorso relativo per il catalogo
+                const response = await fetch('static/catalogo_web.json');
                 if (!response.ok) throw new Error('Catalogo non trovato');
 
                 const dati = await response.json();
@@ -712,7 +709,8 @@
                 
                 if (data.success) {
                     if (stato) stato.innerText = "Invio a Cloud...";
-                    const catRes = await fetch('/static/catalogo_light.json');
+                    // Percorso relativo per il catalogo light
+                    const catRes = await fetch('static/catalogo_light.json');
                     const catalogoData = await catRes.json();
 
                     const { doc, setDoc } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
@@ -734,8 +732,9 @@
             }
         }
 
+        // Service Worker con percorso relativo
         if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.register('/serviceworker.js')
+          navigator.serviceWorker.register('serviceworker.js')
             .then(() => console.log('SW registrato con successo'))
             .catch(err => console.error('Errore SW:', err));
         }
@@ -775,19 +774,5 @@
             } catch (e) {}
         }, 5000);
     </script>
-    <script>
-        function lanciaDownload() {
-            if (confirm("Vuoi scaricare TUTTI gli account in blocco?\n\n(Clicca 'Annulla' se vuoi sceglierne uno specifico)")) {
-                // Avvia il download di tutti gli account
-                window.location.href = "/avvia_download_tutti";
-            } else {
-                // Chiede quale account specifico scaricare
-                let account = prompt("Scrivi il nome esatto dell'account da scaricare (es. acc_01_):");
-                if (account) {
-                    window.location.href = "/avvia_download?account=" + account;
-                }
-            }
-        }
-        </script>
 </body>
 </html>
