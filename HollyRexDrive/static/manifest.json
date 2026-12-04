@@ -1,20 +1,20 @@
 {
   "name": "Drive intelligente Holly - Rex & Aura",
   "short_name": "Drive manager",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./index.html",
+  "scope": ".",
   "display": "standalone",
   "background_color": "#121212",
   "theme_color": "#1f1f1f",
   "description": "Holly & Rex Multi drive manager",
   "icons": [
     {
-      "src": "/static/bau-192x192.png",
+      "src": "static/bau-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/static/bau-512x512.png",
+      "src": "static/bau-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
