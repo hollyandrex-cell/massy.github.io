@@ -644,26 +644,60 @@
             if (e.target.id === 'modal-doc-music') chiudiModal();
         });
 
-        async function lanciaDownload() {
+                // ✅ DEFINIZIONE CORRETTA E PULITA DELLA FUNZIONE
+            async function lanciaDownload() {
             const statoDownload = document.getElementById('testo-stato-download');
-            if (statoDownload) statoDownload.innerText = "Download in corso...";
+            if (statoDownload) statoDownload.innerText = "Attesa scelta...";
 
-            try {
-                const res = await fetch('http://127.0.0.1:5500/api/avvia-download', { method: 'POST' });
-                const data = await res.json();
-                if (data.success) {
-                    statoDownload.innerText = "Sincronizzato";
-                    alert("☁️ Download da Google Drive completato con successo!");
-                } else {
-                    statoDownload.innerText = "Errore download";
-                    alert("⚠️ " + (data.errore || "Errore durante il download"));
+            let scaricaTutti = confirm("Vuoi scaricare TUTTI gli account in blocco?\n\n(Clicca 'Annulla' se vuoi sceglierne uno specifico)");
+            
+            if (scaricaTutti) {
+                // PERCORSO A: Scarica TUTTI
+                if (statoDownload) statoDownload.innerText = "Avvio download tutti...";
+                try {
+                    const res = await fetch('http://127.0.0.1:5500/api/avvia-download', { method: 'POST' });
+                    const data = await res.json();
+                    if (data.success) {
+                        alert("☁️ Download di TUTTI gli account AVVIATO in background!");
+                        statoDownload.innerText = "Download in corso...";
+                    } else {
+                        alert("⚠️ Errore: " + data.errore);
+                    }
+                } catch (e) {
+                    alert("⚠️ Server non raggiungibile.");
                 }
-            } catch (e) {
-                statoDownload.innerText = "Server spento 😴";
-                alert("⚠️ Impossibile contattare il server per avviare il download.");
+            } else {
+                
+    // PERCORSO B: Scarica UNO SOLO
+    let account = prompt("Scrivi il nome ESATTO dell'account (es. acc_04_hollybau2016):");
+    
+    if (account && account.trim() !== "") {
+        // ⏳ Aspettiamo conferma dal server PRIMA di cambiare lo stato!
+        
+        try {
+            const res = await fetch(`http://127.0.0.1:5500/avvia_download?account=${encodeURIComponent(account)}`);
+            
+            // 🛑 SE IL SERVER DICE 404 (NON TROVATO), CI FERMIAMO!
+            if (res.status === 404) {
+                const errorText = await res.text();
+                alert(errorText); 
+                if (statoDownload) statoDownload.innerText = "Errore: Account inesistente";
+                return; // ⛔ ESCI SUBITO! Non creare cartelle vuote!
             }
+            
+            // ✅ SOLO SE TUTTO OK, PROCEDIAMO
+            const text = await res.text();
+            const cleanText = text.replace(/<[^>]*>?/gm, '').trim();
+            alert("✅ " + cleanText);
+            if (statoDownload) statoDownload.innerText = "Download in corso..."; 
+            
+        } catch (e) {
+            alert("⚠️ Errore di connessione durante la verifica.");
         }
-
+    }
+}
+        }
+      
         async function apriInfoDisco() {
             const statoEl = document.getElementById('testo-stato-disco');
             if (!statoEl) return;
