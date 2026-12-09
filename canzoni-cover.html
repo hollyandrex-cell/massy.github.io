@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- FAVICON REX & BIMBA -->
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicons/favicon-16x16.png">
+  <link rel="manifest" href="favicons/site.webmanifest">
+  <link rel="shortcut icon" href="favicons/favicon.ico">
+
+  <title>Le nostre Cover</title>
+  <meta name="description" content="Le cover, gli inediti del gruppo Holly And Rex">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      padding-top: 0px;
+      padding-bottom: 70px;
+      background: #0a0c14;
+      color: #f8d59e;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #f8d59e;
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(248, 213, 158, 0.7);
+    }
+
+    /* LAYOUT: a sinistra la lista, a destra la foto */
+    .layout-cover {
+      width: 380px;
+      margin: 0;
+      padding: 20px 10px 20px 20px;
+    }
+    .lista-cover {
+      width: 100%;
+    }
+    .lista-cover h2 {
+      font-size: 1.9rem;
+      text-align: left;
+      white-space: normal;
+    }
+
+    .lista-cover {
+      width: 340px;
+      flex-shrink: 0;
+    }
+
+    .foto-cover {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 400px;
+      background: #0a0c14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .foto-cover img {
+      width: auto;
+      max-width: 100%;
+      max-height: 90vh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 15px;
+    }
+
+    .testo {
+      font-size: 1.15rem;
+      line-height: 1.75;
+      background: rgba(10, 12, 20, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      border-left: 4px solid #d35400;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      margin-bottom: 20px;
+    }
+
+    .testo a {
+      color: #f8d59e;
+    }
+
+    /* FOOTER: a sinistra le policy, a destra il Torna */
+    footer {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 10;
+    }
+
+    footer div {
+      display: flex;
+      gap: 20px;
+    }
+
+    footer a {
+      color: #aff806;
+      text-decoration: underline;
+      font-size: 0.9rem;
+      text-shadow: 0 1px 2px black;
+      white-space: nowrap;
+    }
+
+    /* Su mobile: foto inchiodata in alto, lista sotto */
+/* Su mobile: pagina bloccata, scorre solo la lista */
+@media (max-width: 768px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+  body {
+    padding-top: 0;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* FOTO: statica, in alto, non si muove */
+  .foto-cover {
+    position: static;
+    flex-shrink: 0;
+    width: 100%;
+    height: 170px;
+    background: #0a0c14;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    z-index: 5;
+  }
+  .foto-cover img {
+    width: auto;
+    max-width: 100%;
+    height: 170px;
+    max-height: 170px;
+    object-fit: contain;
+    border-radius: 0;
+  }
+
+  /* LISTA: è lei che scorre */
+  .layout-cover {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 15px 90px 15px;
+  }
+  .lista-cover {
+    width: 100%;
+  }
+
+  /* FOOTER: resta giù, con sfondo così non copre le scritte */
+  footer {
+    background: #0a0c14;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 15px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- FOTO FUORI DAL LAYOUT: così non scorre più -->
+  <div class="foto-cover">
+    <img src="immagini/cover.png" alt="Luna con Rex e Holly sulla neve">
+  </div>
+
+  <div class="layout-cover">
+    <!-- A SINISTRA: TITOLO + LISTA COVER -->
+    <div class="lista-cover">
+      <h2>✨ Le Nostre Cover</h2>
+      <p style="text-align:center; font-style:italic; opacity:0.85;">
+      </p>
+      <div id="cover-grid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="cookie-policy.html">Cookie Policy</a>
+    </div>
+    <a href="canzoni.html">← Torna alle Canzoni</a>
+  </footer>
+
+  <!-- SCRIPT COOKIE -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      function loadGA() {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-6X5LB7S2VT';
+        document.head.appendChild(script);
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-6X5LB7S2VT');
+      }
+
+      if (localStorage.getItem('cookiesAccepted') === 'true') {
+        loadGA();
+      } else if (!localStorage.getItem('cookiesAccepted')) {
+        const banner = document.createElement('div');
+        banner.id = 'cookie-banner';
+        banner.innerHTML = `
+          <div style="position: fixed; bottom: 20px; right: 20px; background: rgba(10,12,20,0.95); color: #f8d59e; padding: 16px 24px; border-radius: 12px; max-width: 350px; z-index: 1000; font-family: 'Cormorant Garamond', serif; border: 1px solid rgba(248,213,158,0.3);">
+            <p>Questo sito usa i cookie per analizzare il traffico. <a href="cookie-policy.html" style="color:#d35400; text-decoration:underline;">Maggiori info</a></p>
+            <div style="margin-top:10px;">
+              <button onclick="acceptCookies()" style="background:#d35400; color:white; border:none; padding:6px 12px; border-radius:6px; margin-right:8px; font-family:'Playfair Display',serif; cursor:pointer;">Accetta</button>
+              <button onclick="rejectCookies()" style="background:transparent; color:#f8d59e; border:1px solid rgba(248,213,158,0.5); padding:6px 12px; border-radius:6px; font-family:'Playfair Display',serif; cursor:pointer;">Rifiuta</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(banner);
+      }
+
+      window.acceptCookies = function() {
+        localStorage.setItem('cookiesAccepted', 'true');
+        const banner = document.getElementById('cookie-banner');
+        if (banner) banner.remove();
+        loadGA();
+      }
+
+      window.rejectCookies = function() {
+        localStorage.setItem('cookiesAccepted', 'false');
+        const banner = document.getElementById('cookie-banner');
+        if (banner) banner.remove();
+      }
+
+      // CARICA LE COVER DA covers-db.json
+      fetch('covers-db.json')
+        .then(r => r.json())
+        .then(cover => {
+          const grid = document.getElementById('cover-grid');
+          cover.forEach(c => {
+          grid.innerHTML += `
+          <div class="testo">
+          <strong>${c.title}</strong><br>
+          
+        <a href="https://www.youtube.com/watch?v=${c.youtubeId}" target="_blank">▶ Ascolta su YouTube</a><br>
+        <a href="${c.blog}" target="_blank">📝 Trovi il testo sul nostro blog</a>
+        </div>`;
+          });
+        });
+    });
+  </script>
+
+</body>
+</html>

@@ -194,7 +194,30 @@
     .no-results { padding: 15px; text-align: center; color: rgba(248, 213, 158, 0.7); font-style: italic; }
 
     @keyframes slideInDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
-  </style>
+  
+    /* Solo per Canzoni - non tocca le altre pagine */
+.lanterna-menu {
+  top: 8px !important;
+  bottom: 8px !important;
+  transform: none !important;
+  max-height: calc(100vh - 16px) !important;
+  overflow-y: auto !important;
+  padding: 8px 0 !important;
+  justify-content: flex-start !important;
+  gap: 6px !important;
+}
+.lanterna-menu .lanterna {
+  padding: 16px 20px !important;
+  font-size: 1rem !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+.lanterna-menu .lanterna-group {
+  margin: 0 !important;
+  gap: 8px !important;
+}
+
+     </style>
 </head>
 <body>
 
@@ -218,6 +241,7 @@
       <a href="canzoni-ling.html" class="pulsante-top">✨ Ling</a>
       <a href="canzoni-luna.html" class="pulsante-top">🌙 Luna</a>
       <a href="canzoni-nova.html" class="pulsante-top">✨ Nova</a>
+      <a href="canzoni-cover.html" class="pulsante-top" id="btn-cover">💿 Cover</a>
     </div>
 
     <!-- TITOLO E SOTTOTITOLO -->
@@ -251,7 +275,7 @@
       <a href="dietro-le-quinte.html">🎬 Dietro le quinte</a>
       <a href="contatti.html">💌 Contatti</a>
       <a href="bacheca.html">📖 Bacheca</a>
-    </nav>
+  </nav>
 
     <!-- MENU A LANTERNA (Desktop) -->
     <div class="lanterna-menu">
@@ -430,71 +454,6 @@
       });
     }
   </script>
-  <!-- INIZIO CONTATORE SEGRETO MASSY -->
-<div id="secret-counter" style="display:none; position:fixed; bottom:20px; right:20px; background:rgba(0,0,0,0.85); color:#0f0; font-family:monospace; padding:10px; border-radius:5px; font-size:12px; z-index:99999; border:1px solid #333; box-shadow:0 0 10px rgba(0,255,0,0.2);">
-  🔒 VISITE OGGI: <span id="sc-today">0</span> | TOTALE: <span id="sc-total">0</span>
-  <br><small style="color:#aaa;">(Premi Ctrl+Shift+Z per nascondere)</small>
-</div>
 
-<script>
-(function() {
-  const KEY_TOTAL = 'massy_secret_total_visits';
-  const KEY_TODAY = 'massy_secret_today_visits';
-  const KEY_DATE = 'massy_secret_last_date';
-  const KEY_SESSION_COUNTED = 'massy_session_counted'; // Nuovo: traccia se abbiamo già contato questa sessione
-  
-  // Combinazione segreta: Ctrl + Shift + Z
-  document.addEventListener('keydown', function(e) {
-    if (e.ctrlKey && e.shiftKey && (e.key === 'z' || e.key === 'Z')) {
-      const counter = document.getElementById('secret-counter');
-      if (counter.style.display === 'none') {
-        counter.style.display = 'block';
-        updateCounter(); // Aggiorna quando lo mostri
-      } else {
-        counter.style.display = 'none';
-      }
-    }
-  });
-
-  function updateCounter() {
-    const todayStr = new Date().toLocaleDateString();
-    
-    // Recupera valori esistenti da localStorage (persistono tra sessioni)
-    let total = parseInt(localStorage.getItem(KEY_TOTAL) || '0');
-    let today = parseInt(localStorage.getItem(KEY_TODAY) || '0');
-    let lastDate = localStorage.getItem(KEY_DATE);
-
-    // Controlla se è un nuovo giorno
-    if (lastDate !== todayStr) {
-      today = 0; // Resetta conteggio giornaliero
-      localStorage.setItem(KEY_DATE, todayStr);
-    }
-
-    // Controlla se abbiamo già contato una visita in QUESTA sessione
-    const alreadyCounted = sessionStorage.getItem(KEY_SESSION_COUNTED);
-    
-    if (!alreadyCounted) {
-      // Prima visita di questa sessione: incrementa i contatori
-      total++; 
-      today++;
-      
-      // Salva i nuovi valori
-      localStorage.setItem(KEY_TOTAL, total);
-      localStorage.setItem(KEY_TODAY, today);
-      
-      // Segna che abbiamo contato questa sessione
-      sessionStorage.setItem(KEY_SESSION_COUNTED, 'true');
-    }
-
-    // Aggiorna UI (sempre, anche se non abbiamo incrementato)
-    document.getElementById('sc-total').innerText = total;
-    document.getElementById('sc-today').innerText = today;
-  }
-
-  // Esegui al caricamento
-  updateCounter();
-})();
-</script>
-<!-- FINE CONTATORE SEGRETO MASSY -->
 </body>
 </html>
