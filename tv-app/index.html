@@ -51,6 +51,11 @@ header{position:sticky;top:0;z-index:20;background:#0e101a;border-bottom:1px sol
 .action-links{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
 .btn-action{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:10px 16px;border-radius:24px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn-action:hover{background:#334155;color:#fff}
+.btn-cover{background:#ff6b8a !important;color:#000 !important;border-color:#ff6b8a !important;font-weight:700}
+.btn-cover:hover{background:#ff8fb0 !important;color:#000 !important}
+.btn-cover.active{background:#fff !important;color:#000 !important}
+#coverBox{display:none}
+#coverCard{display:none}
 @media(min-width:901px){
   html,body{height:100%;overflow:hidden !important}
   .main{height:calc(100vh - 41px) !important;height:calc(100dvh - 41px) !important;min-height:0 !important;overflow:hidden !important;align-items:stretch !important}
@@ -65,18 +70,49 @@ header{position:sticky;top:0;z-index:20;background:#0e101a;border-bottom:1px sol
 }
 @media(max-width:900px){
   html,body{overflow-x:clip !important;overflow-y:auto !important}
-  .main{grid-template-columns:1fr;height:auto !important;overflow:visible !important;display:block !important;padding-top:calc(68px + (100vw - 96px) * 9 / 16) !important}
+  .main{grid-template-columns:1fr;height:auto !important;overflow:visible !important;display:block !important;padding-top:calc(44px + (100vw - 96px) * 9 / 16) !important}
   .left-col{display:contents !important;overflow:visible !important;padding:0 !important;border:0 !important}
   header{position:fixed !important;top:0 !important;left:0 !important;right:0 !important;z-index:50 !important;height:58px !important;background:#0e101a !important}
-  .video-wrap{position:fixed !important;top:54px !important;left:48px !important;right:48px !important;z-index:40 !important;width:auto !important;margin:0 !important;background:#0f121e url('./ling-bau-mobile1.jpg') 50% 30% / cover no-repeat !important;box-shadow:0 8px 20px rgba(0,0,0,0.45) !important}
-  .select{margin:0 22px 20px 22px !important;width:calc(100% - 44px) !important}
-  .cards{margin:0 22px 20px 22px !important}
+  .video-wrap{position:fixed !important;top:36px !important;left:48px !important;right:48px !important;z-index:40 !important;width:auto !important;margin:0 !important;background:#0f121e url('./ling-bau-mobile1.jpg') 50% 30% / cover no-repeat !important;box-shadow:0 8px 20px rgba(0,0,0,0.45) !important}
+  .select{margin:0 22px 12px 22px !important;width:calc(100% - 44px) !important}
+  .cards{margin:0 22px 12px 22px !important}
   .right-col{overflow:visible !important}
   .welcome-overlay{max-width:80% !important;padding:20px 15px !important;margin:60vh auto 0 auto !important;border-radius:15px !important}
   .welcome-title{font-size:20px !important}
   .welcome-subtitle{font-size:11px !important;margin-bottom:15px !important}
   .btn-enter{padding:8px 20px !important;font-size:12px !important}
   .btn-back-drive.show-drive{position:fixed !important;top:auto !important;right:20px !important;bottom:0 !important;display:inline-flex !important;background:#ff6b8a !important;color:#000 !important;border:1px solid #334155 !important;padding:10px 16px !important;border-radius:24px !important;font-size:12px !important;z-index:10000 !important}
+  /* Solo mobile - aggiornamento discreto */
+  #tvNews{
+    background:transparent !important;
+    border:none !important;
+    padding:2px 0 !important;
+    margin:8px 22px 0 !important;
+    max-width:none !important;
+    border-radius:0 !important;
+    font-size:11px !important;
+    opacity:0.6 !important;
+    text-align:left !important;
+  }
+    /* Solo mobile - stringi il blocco centrale così i menù in basso salgono su */
+    .placeholder-text{
+    padding:12px 14px !important;
+    font-size:21px !important;
+    line-height:1.3 !important;
+  }
+  .placeholder-text small{
+    margin-top:4px !important;
+    font-size:11px !important;
+  }
+  .right-col{
+    padding-top:6px !important;
+  }
+  .action-links{
+    margin-top:10px !important;
+  }
+  #tvNews{
+    margin:4px 22px 0 !important;
+  }
 }
 .welcome-footer{position:absolute !important;left:0 !important;right:0 !important;bottom:18px !important;text-align:center !important;z-index:15 !important}
 .welcome-footer a{color:#fff !important}
@@ -108,20 +144,29 @@ header{position:sticky;top:0;z-index:20;background:#0e101a;border-bottom:1px sol
     <div class="video-wrap"><iframe id="ytPlayer" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
     <select class="select" id="songSelect"><option value="">Scegli la tua canzone...</option></select>
     <div id="lyricPlaceholder" class="placeholder-text">Il silenzio attende la tua scelta...<small id="liveCount"> ♪ SCEGLI UNA CANZONE DAL MENU SOPRA ♪ — CARICAMENTO...</small></div>
-    <div class="cards">
+    <div class="cards" id="cardsNormal">
       <div class="card"><div class="k">ATMOSFERA</div><div class="v" id="metaAtm">-</div></div>
       <div class="card"><div class="k">MOOD</div><div class="v" id="metaMood">-</div></div>
       <div class="card"><div class="k">FEATURING</div><div class="v" id="metaFeat">-</div></div>
+    </div>
+    <div class="cards" id="coverCard">
+      <div class="card"><div class="k">SEZIONE</div><div class="v">COVER</div></div>
     </div>
   </div>
   <div class="right-col">
     <div class="song-meta" id="songMeta"><div class="artist-tag" id="metaArtist">ARTISTA • CANZONE</div><h2 class="song-title" id="metaTitle">Titolo Canzone</h2></div>
     <div class="lyrics" id="lyricText"></div>
-    <div id="tvNews" style="display:none;margin:12px auto 0;max-width:420px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:8px 12px;border-radius:999px;font-size:13px;color:#fff;text-align:center;">✦ <span id="tvNewsText"></span></div>
+    <div id="coverBox">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.5;color:#f5f0e8;">📝 Trovi il testo sul nostro blog</div>
+      <a id="coverBlogLink" href="#" target="_blank" class="btn-action btn-cover" style="margin-top:14px;">Leggi il testo sul blog</a>
+    </div>
+    <div id="tvNews" style="display:none;margin:12px auto 0;max-width:420px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:8px 12px;border-radius:999px;font-size:13px;color:#fff;text-align:center;">✦ <span id="tvNewsText"></span> <button id="tvNewsBtn" onclick="toggleNewsDetail()" style="background:#ff6b8a;color:#000;border:none;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:bold;cursor:pointer;margin-left:4px;">?</button></div>
+<div id="tvNewsDetail" style="display:none;margin:6px auto 0;max-width:420px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:8px 12px;border-radius:12px;font-size:12px;color:#e8e6e3;text-align:center;"></div>
     <div class="action-links">
       <a href="https://www.youtube.com/@Holly-Rex" target="_blank" class="btn-action" id="linkYt">▶ Canale YouTube</a>
       <a href="https://hollyandrex-cell.github.io/massy.github.io/" target="_blank" class="btn-action" id="linkSite"> Sito</a>
       <button class="btn-action" onclick="toggleQR()"> QR</button>
+      <button class="btn-action btn-cover" id="btnCoverToggle" onclick="toggleCoverMode()">✨ Le Nostre Cover</button>
     </div>
     <div id="qrBox" style="display:none;margin-top:15px;background:#fff;padding:10px;border-radius:8px;width:fit-content;"><img id="qrImg" width="120" height="120" alt="QR Code"></div>
     <div style="text-align:center;margin-top:12px;font-size:12px;opacity:0.8;"><a href="privacy-policy.html" style="color:#fff;">Privacy</a> • <a href="cookie-policy.html" style="color:#fff;">Cookie</a></div>
@@ -133,17 +178,21 @@ header{position:sticky;top:0;z-index:20;background:#0e101a;border-bottom:1px sol
 <div id="cookieBanner" style="display:none;position:fixed;bottom:20px;left:20px;max-width:320px;background:rgba(20,20,30,0.95);color:#fff;padding:14px 16px;border-radius:12px;font-size:13px;line-height:1.4;z-index:10000;box-shadow:0 8px 20px rgba(0,0,0,0.45);">Utilizziamo i cookie per offrirti la migliore esperienza di navigazione. <a href="cookie-policy.html" style="color:#ff8fb0;">Maggiori informazioni</a>.<div style="margin-top:10px;display:flex;gap:8px;"><button onclick="acceptCookies()" style="background:#ff8fb0;color:#fff;border:0;padding:7px 12px;border-radius:999px;cursor:pointer;font-weight:bold;">Accetta tutto</button><button onclick="rejectCookies()" style="background:#fff;color:#333;border:0;padding:7px 12px;border-radius:999px;cursor:pointer;">Rifiuta</button></div></div>
 
 <script>
-const DB_PATH = 'https://hollyandrex-cell.github.io/massy.github.io/canzoni-db.json';
-let songs = [];
-function enterTV(){document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('mainInterface').classList.add('visible');loadDB();}
-async function loadDB(){try{const res=await fetch(DB_PATH);if(!res.ok) throw new Error('404');songs=await res.json();document.getElementById('totBrani').textContent=songs.length;document.getElementById('liveCount').textContent=` ♪ SCEGLI UNA CANZONE DAL MENU' SOPRA ♪  — ${songs.length} BRANI LIVE`;populateMenu();}catch(e){console.error('Errore DB:',e);}}
-function populateMenu(){const sel=document.getElementById('songSelect');while(sel.options.length>1){sel.remove(1);}songs.forEach((s,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`${s.title} - ${s.artist}`;sel.appendChild(opt);});sel.onchange=(e)=>playSong(parseInt(e.target.value));}
-function cleanTesto(t){
-  const copia = t.cloneNode(true);
-  copia.querySelectorAll('a.back, .back, a[href*="canzoni-"]').forEach(el => el.remove());
-  return copia.textContent.replace(/←\s*Torna alle canzoni.*$/i, '').trim();
-}
-
+  const DB_PATH = 'https://hollyandrex-cell.github.io/massy.github.io/canzoni-db.json';
+  const COVERS_DB_PATH = 'https://hollyandrex-cell.github.io/massy.github.io/covers-db.json';
+  let songs = [];
+  let covers = [];
+  let mode = 'songs';
+  let currentCoverBlog = '';
+  
+  function enterTV(){document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('mainInterface').classList.add('visible');loadDB();}
+  async function loadDB(){try{const res=await fetch(DB_PATH);if(!res.ok) throw new Error('404');songs=await res.json();document.getElementById('totBrani').textContent=songs.length;document.getElementById('liveCount').textContent=` ♪ SCEGLI UNA CANZONE DAL MENU' SOPRA ♪  — ${songs.length} BRANI LIVE`;populateMenu();}catch(e){console.error('Errore DB:',e);}}
+  function populateMenu(){const sel=document.getElementById('songSelect');while(sel.options.length>1){sel.remove(1);}songs.forEach((s,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`${s.title} - ${s.artist}`;sel.appendChild(opt);});sel.onchange=(e)=>playSong(parseInt(e.target.value));}
+  function cleanTesto(t){
+    const copia = t.cloneNode(true);
+    copia.querySelectorAll('a.back, .back, a[href*="canzoni-"]').forEach(el => el.remove());
+    return copia.textContent.replace(/←\s*Torna alle canzoni.*$/i, '').trim();
+  }
 function extractLyric(html, anchorId){
   if(!html) return 'Testo non disponibile.';
   const p = new DOMParser();
@@ -162,7 +211,7 @@ function extractLyric(html, anchorId){
       }
       n = n.nextElementSibling;
       steps++;
-    }
+    } 
   }
   const tutti = d.querySelectorAll('.testo');
   if(tutti.length > 0) return cleanTesto(tutti[0]);
@@ -170,6 +219,61 @@ function extractLyric(html, anchorId){
 }
 function playSong(idx){const s=songs[idx];if(!s) return;document.getElementById('ytPlayer').src=`https://www.youtube.com/embed/${s.youtube_id}?autoplay=1&rel=0&cc_load_policy=3&iv_load_policy=3&cc_lang_pref=xx&persist_accessibility=0&hl=it`;document.getElementById('lyricPlaceholder').style.display='none';const lyricContainer=document.getElementById('lyricText');lyricContainer.textContent="Caricamento testo sacro... ";lyricContainer.style.opacity='0';if(s.testo_url&&s.testo_url!==''){const parts=s.testo_url.split('#');const htmlFile=parts[0];const sectionId=parts[1];const absoluteUrl=`https://hollyandrex-cell.github.io/massy.github.io/${htmlFile}`;fetch(absoluteUrl).then(r=>{if(!r.ok) throw new Error('File non trovato');return r.text();}).then(htmlContent=>{lyricContainer.textContent=extractLyric(htmlContent,sectionId);lyricContainer.style.opacity='1';}).catch(err=>{console.error('Errore testo:',err);lyricContainer.textContent="Il testo sta arrivando... aspetta un battito! ❤";lyricContainer.style.opacity='1';});}else{lyricContainer.textContent="Brano strumentale o testo in arrivo... goditi la melodia! 🎶";lyricContainer.style.opacity='1';}const meta=document.getElementById('songMeta');meta.classList.remove('active');setTimeout(()=>{document.getElementById('metaArtist').textContent=`${s.artist.toUpperCase()} • ${s.title}`;document.getElementById('metaTitle').textContent=s.title;document.getElementById('metaAtm').textContent=s.atmosfera||'-';document.getElementById('metaMood').textContent=s.mood||'-';document.getElementById('metaFeat').textContent=s.featuring||s.artist;meta.classList.add('active');},100);document.getElementById('qrImg').src=`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://youtube.com/watch?v=${s.youtube_id}`;}
 function toggleQR(){const box=document.getElementById('qrBox');const img=document.getElementById('qrImg');if(!img.src||img.src===window.location.href){alert('Scegli prima una canzone, tesoro! ❤');return;}box.style.display=box.style.display==='none'?'block':'none';}
+async function toggleCoverMode(){
+  if(mode==='songs'){
+    mode='covers';
+    document.getElementById('btnCoverToggle').textContent='🎵 Torna alle Canzoni';
+    document.getElementById('btnCoverToggle').classList.add('active');
+    document.getElementById('songSelect').options[0].textContent='Scegli la tua cover...';
+    document.getElementById('cardsNormal').style.display='none';
+    document.getElementById('coverCard').style.display='grid';
+    document.getElementById('lyricText').style.display='none';
+    document.getElementById('coverBox').style.display='block';
+    document.getElementById('lyricPlaceholder').style.display='none';
+    document.getElementById('qrBox').style.display='none';
+    if(covers.length===0){
+      try{
+        const res=await fetch(COVERS_DB_PATH);
+        covers=await res.json();
+      }catch(e){ console.error('Errore Cover DB:',e); }
+    }
+    document.getElementById('totBrani').textContent=covers.length;
+    const sel=document.getElementById('songSelect');
+    while(sel.options.length>1){sel.remove(1);}
+    covers.forEach((c,i)=>{
+      const opt=document.createElement('option');
+      opt.value=i;
+      opt.textContent=c.title;
+      sel.appendChild(opt);
+    });
+    sel.onchange=(e)=>playCover(parseInt(e.target.value));
+    document.getElementById('metaArtist').textContent='HOLLY & REX GROUP • COVER';
+    document.getElementById('metaTitle').textContent='Scegli una cover';
+    document.getElementById('songMeta').classList.add('active');
+  } else {
+    mode='songs';
+    document.getElementById('btnCoverToggle').textContent='✨ Le Nostre Cover';
+    document.getElementById('btnCoverToggle').classList.remove('active');
+    document.getElementById('songSelect').options[0].textContent='Scegli la tua canzone...';
+    document.getElementById('cardsNormal').style.display='grid';
+    document.getElementById('coverCard').style.display='none';
+    document.getElementById('lyricText').style.display='block';
+    document.getElementById('coverBox').style.display='none';
+    document.getElementById('qrBox').style.display='none';
+    loadDB();
+  }
+}
+function playCover(idx){
+  const c=covers[idx];
+  if(!c) return;
+  currentCoverBlog=c.blog||'';
+  document.getElementById('ytPlayer').src=`https://www.youtube.com/embed/${c.youtubeId}?autoplay=1&rel=0&cc_load_policy=3&iv_load_policy=3&cc_lang_pref=xx&persist_accessibility=0&hl=it`;
+  document.getElementById('metaArtist').textContent='HOLLY & REX GROUP • COVER';
+  document.getElementById('metaTitle').textContent=c.title;
+  document.getElementById('coverBlogLink').href=currentCoverBlog;
+  document.getElementById('qrImg').src=`https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(currentCoverBlog)}`;
+  document.getElementById('songMeta').classList.add('active');
+}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(r=>console.log('SW Registrato:',r.scope)).catch(e=>console.error('SW Fallito:',e));});}
 </script>
 <script>
@@ -179,7 +283,9 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
 (function(){const KEY_TOTAL='massy_secret_total_visits';const KEY_TODAY='massy_secret_today_visits';const KEY_DATE='massy_secret_last_date';const KEY_SESSION_COUNTED='massy_session_counted';document.addEventListener('keydown',function(e){if(e.ctrlKey&&e.shiftKey&&(e.key==='z'||e.key==='Z')){const counter=document.getElementById('secret-counter');if(counter.style.display==='none'){counter.style.display='block';updateCounter();}else{counter.style.display='none';}}});function updateCounter(){const todayStr=new Date().toLocaleDateString();let total=parseInt(localStorage.getItem(KEY_TOTAL)||'0');let today=parseInt(localStorage.getItem(KEY_TODAY)||'0');let lastDate=localStorage.getItem(KEY_DATE);if(lastDate!==todayStr){today=0;localStorage.setItem(KEY_DATE,todayStr);}const alreadyCounted=sessionStorage.getItem(KEY_SESSION_COUNTED);if(!alreadyCounted){total++;today++;localStorage.setItem(KEY_TOTAL,total);localStorage.setItem(KEY_TODAY,today);sessionStorage.setItem(KEY_SESSION_COUNTED,'true');}document.getElementById('sc-total').innerText=total;document.getElementById('sc-today').innerText=today;}updateCounter();})();
 </script>
 <script>
-fetch('aggiornamenti.json').then(r=>r.json()).then(d=>{if(d.testo){document.getElementById('tvNews').style.display='block';document.getElementById('tvNewsText').textContent='Ultimo aggiornamento '+d.data+' • '+d.testo;}}).catch(()=>{});
+let tvNewsTesto = '';
+fetch('aggiornamenti.json').then(r=>r.json()).then(d=>{if(d.testo){tvNewsTesto = d.testo;document.getElementById('tvNews').style.display='block';document.getElementById('tvNewsText').textContent='Ultimo aggiornamento '+d.data+' •';document.getElementById('tvNewsDetail').textContent=d.testo;}}).catch(()=>{});
+function toggleNewsDetail(){const box=document.getElementById('tvNewsDetail');box.style.display=(box.style.display==='none' || box.style.display==='')?'block':'none';}
 </script>
 <script>
 function loadGA(){if(window.__gaLoaded) return;window.__gaLoaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-6X5LB7S2VT';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag('js',new Date());gtag('config','G-6X5LB7S2VT');}
