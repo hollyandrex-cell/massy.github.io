@@ -9,8 +9,8 @@
   {
     "nome": "Rex",
     "avatar": "immagini/miniature/rex-miniatura.jpg",
-    "stato": "Rex riposa 💤",
-    "attivo": false,
+    "stato": "Rex sta componendo Mi Manchi",
+    "attivo": true,
     "link": "artists-announce.html"
   },
   {
@@ -30,8 +30,8 @@
   {
     "nome": "Nova ⭐",
     "avatar": "immagini/miniature/nova-miniatura.jpg",
-    "stato": "Nova oggi riposa 💤",
-    "attivo": false,
+    "stato": "Nova sta componendo Mi Manchi",
+    "attivo": true,
     "link": "artists-announce.html"
   }
 ]
