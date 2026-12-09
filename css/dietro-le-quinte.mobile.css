@@ -112,7 +112,11 @@
   }
 
   .header-content p.slogan {
-    font-size: 1rem;
+    font-size: 1rem; /* Dimensione sicura per mobile */
+    color: #ffffff; /* Bianco assoluto */
+    text-shadow: none; /* Niente ombre su mobile per nitidezza massima */
+    opacity: 0.9; /* Leggera trasparenza per eleganza */
+    line-height: 1.4;
   }
 
   /* IL CONTENITORE PRINCIPALE: MENO MARGINE PER FAR SALIRE TUTTO */
@@ -133,10 +137,15 @@
   }
 
   .main-content-overlay p {
-    font-size: 1rem;
+    font-size: 1.1rem; 
     line-height: 1.5;
+    color: #ffffff; /* Bianco assoluto */
+    font-style: normal; /* Togliamo il corsivo su mobile se è troppo sottile */
+    font-weight: 500; /* Un peso medio per dare corpo senza sgranare */
+    text-shadow: none; /* Niente ombre su mobile per massima velocità e nitidezza */
+    /* Opzionale: aggiungiamo un fondo semitrasparente solo al paragrafo se serve */
+    /* background: rgba(0,0,0,0.3); */ 
   }
-
   /* LA BACHECA DELLE MINIATURE: SPAZIO OTTIMIZZATO */
   .bacheca-container {
     margin-top: 20px !important; /* Ridotto da 40px a 20px */

@@ -14,7 +14,7 @@
   .hamburger-menu {
     display: flex !important;
     position: fixed;
-    top: 20px;
+    top: 60px;
     left: 20px;
     z-index: 1001;
     width: 30px;
@@ -48,10 +48,11 @@
     height: 100vh;
     background-color: rgba(10, 12, 20, 0.98);
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: flex-start;
+    gap: 2px;
     align-items: center;
     z-index: 1000;
-    padding: 80px 0 20px;
+    padding: 40px 0 30px;
     transition: left 0.3s ease-in-out;
     overflow-y: auto;
     text-align: center;
@@ -73,9 +74,8 @@
     bottom: 10px !important;
     left: 10px !important;
     right: 10px !important;
-    background-color: #0a0c14 !important;
     background-image: none !important;
-    padding: 10px !important;
+    padding: 1px !important;
     border-radius: 8px;
     font-size: 0.75rem;
     display: flex !important;
@@ -110,7 +110,7 @@
   /* === 6. BODY PADDING === */
   body {
     padding-bottom: 80px !important;
-    padding-top: 60px !important;
+    padding-top: 70px !important;
     overflow-x: hidden;
   }
 
