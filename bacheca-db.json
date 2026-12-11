@@ -1,38 +1,38 @@
 [
   {
-    "nome": "Chiara",
+    "nome": "Luca",
     "avatar": "immagini/miniature/rex-miniatura.jpg",
-    "messaggio": "La mia Genova",
-    "data": "10 Ottobre 2026"
+    "messaggio": "La mia Genova che bei ricordi",
+    "data": "10 Dicembre 2026"
   },
   {
-    "nome": "Antonio",
+    "nome": "Maria",
     "avatar": "immagini/miniature/holly-miniatura.jpg",
-    "messaggio": "Noi tre...magnifica",
-    "data": "17 Ottobre 2026"
+    "messaggio": "Noi spettacolare",
+    "data": "17 Novembre 2026"
   },
   {
-    "nome": "Martina",
+    "nome": "Marta",
     "avatar": "immagini/miniature/luna-miniatura.jpg",
-    "messaggio": "Due metri di mare....complimenti",
-    "data": "20 Ottobre 2026"
+    "messaggio": "La prossima ?",
+    "data": "28 Novembre 2026"
   },
   {
     "nome": "Paolo",
     "avatar": "immagini/miniature/ling-miniatura.jpg",
-    "messaggio": "Non torniamo... la mia preferita",
-    "data": "12 Novembre 2026"
+    "messaggio": "Summer Night.... la mia preferita",
+    "data": "01 Dicembre 2026"
   },
   {
     "nome": "Elly",
     "avatar": "immagini/miniature/nova-miniatura.jpg",
     "messaggio": "Aspetto la prossima...so che non mi deluderete",
-    "data": "21 Ottobre 2026"
+    "data": "21 Novembre 2026"
   },
   {
     "nome": "Patty",
     "avatar": "immagini/miniature/nova-miniatura.jpg",
-    "messaggio": "Vi amoooooooooooo.....",
-    "data": "20 Ottobre 2026"
+    "messaggio": "Qualcosa dal vivo daiiiiiii",
+    "data": "10 Dicembre 2026"
   }
 ]

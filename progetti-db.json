@@ -10,7 +10,7 @@
     "nome": "Rex",
     "avatar": "immagini/miniature/rex-miniatura.jpg",
     "stato": "Rex sta componendo Mi Manchi",
-    "attivo": true,
+    "attivo": false,
     "link": "artists-announce.html"
   },
   {
@@ -31,7 +31,7 @@
     "nome": "Nova ⭐",
     "avatar": "immagini/miniature/nova-miniatura.jpg",
     "stato": "Nova sta componendo Mi Manchi",
-    "attivo": true,
+    "attivo": false,
     "link": "artists-announce.html"
   }
 ]
