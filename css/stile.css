@@ -272,7 +272,7 @@ body.pagina-index .hero {
   width: 100%;
   background-image: url('../immagini/sfondo-home.jpg');
   background-repeat: no-repeat;
-  background-position: center center;
+  background-position: center 60%;
   background-size: cover;
   display: flex;
   flex-direction: column;

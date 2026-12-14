@@ -7,11 +7,11 @@
      TOP NEWS TICKER (MOBILE ADJUSTMENTS)
      (Aggiunto direttamente qui, senza doppi media query)
      ========================================= */
-  #news-ticker-bar {
-    height: 35px; /* Leggermente più sottile su mobile */
-    border-bottom: 1px solid #f8d59e;
-    display: block !important; /* Forza la visibilità se lo script lo attiva */
-  }
+     #news-ticker-bar {
+      height: 35px;
+      border-bottom: 1px solid #f8d59e;
+      /* niente display qui, decide lo script */
+    }
   
   #news-ticker-bar .ticker-content span {
     font-size: 0.9rem !important; /* Testo leggermente più piccolo per stare nello schermo stretto */
@@ -24,7 +24,7 @@
 
   /* Sposta anche la Hero content per dare aria */
   body.pagina-index .hero {
-    padding-top: 180px; /* Aumentato da 150px a 180px per compensare la barra news + menu spostato */
+    padding-top: 40px; /* Aumentato da 150px a 180px per compensare la barra news + menu spostato */
   }
   
   /* Assicurati che la mascotte Kids non si sovrapponga alla barra news */
@@ -42,9 +42,9 @@
   body.pagina-index #cagnolino-video-container {
     all: unset !important;
     position: fixed !important;
-    bottom: 70px !important;
-    left: 15px !important;
-    width: 280px !important;
+    bottom: 32px !important;
+    left: 10px !important;
+    width: 190px !important;
     z-index: 999 !important;
     
     display: flex !important;
@@ -53,10 +53,10 @@
     justify-content: flex-start !important;
     gap: 10px !important;
     
-    background: rgba(10, 12, 20, 0.95) !important;
-    border: 1px solid var(--oro) !important;
-    border-radius: 10px !important;
-    padding: 10px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 6px !important;
     box-shadow: 0 4px 15px rgba(0,0,0,0.7) !important;
     overflow: visible !important;
   }
@@ -66,7 +66,7 @@
   body.pagina-index #cagnolino-video-container img {
     all: unset !important;
     
-    height: 50px !important;
+    height: 38px !important;
     object-fit: cover !important;
     border-radius: 6px !important;
     
@@ -86,8 +86,8 @@
     gap: 0 !important;
     
     margin: 0 !important;
-    padding: 0 !important;
-    padding-left: 25px !important;
+    padding: 5 !important;
+    padding-left: 4px !important;
     flex-grow: 1 !important;
     min-width: 0 !important;
     opacity: 1 !important;
@@ -190,7 +190,7 @@
         color: var(--oro);
         text-decoration: none;
         font-family: 'Playfair Display', serif;
-        font-size: 1.5rem;
+        font-size: 1.1rem;
         margin: 8px 0;
       }
     
@@ -213,13 +213,19 @@
   /* NOTA: padding-top gestito sopra nella sezione News Ticker (180px) */
   body.pagina-index .hero {
     height: 100vh;
+    background-image: url("../immagini/sfondo-adattato-9-16.png") !important;
+    background-size: 115% auto !important;
+    background-position: center 35% !important;
+    background-repeat: no-repeat !important;
   }
   body.pagina-index .hero-content .subtitle {
     font-size: 1.6rem;
+    
   }
+  
   body.pagina-index .hero-content .signature {
     font-size: 1.0rem;
-    margin-top: 20px;
+    margin-top: 10px;
   }
 
   footer {
@@ -265,13 +271,15 @@
   
      #kids-mascot {
       position: fixed !important;
-      top: -150px !important;
-      left: 140px !important; 
-      width: 155px !important;
+      top: auto !important;
+      bottom: -150px !important;
+      left: auto !important;
+      right: 15px !important;
+      width: 85px !important;
       height: auto !important;
       z-index: 1002 !important;
       cursor: pointer !important;
-      transition: top 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) !important;
+      transition: bottom 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) !important;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)) !important;
       display: block !important;
       border-radius: 10px !important;
@@ -287,9 +295,9 @@
     }
   
     #kids-mascot.show {
-      top: 50px !important; /* Allineato sotto la barra news */
+      top: auto !important;
+      bottom: 45px !important;
     }
-  
     #kids-mascot:hover {
       transform: scale(1.1) rotate(-5deg) !important;
       transition: transform 0.3s ease !important;
