@@ -39,7 +39,7 @@
     transform: translateY(-10px) rotate(-45deg);
   }
 
-  /* --- MOBILE NAV --- */
+  /* === 3. MOBILE NAV === */
   .mobile-nav {
     display: flex;
     position: fixed;
@@ -49,25 +49,25 @@
     height: 100vh;
     background-color: rgba(10, 12, 20, 0.98);
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: flex-start;
+    gap: 2px;
     align-items: center;
     z-index: 1000;
-    padding: 80px 0 20px;
+    padding: 40px 0 30px;
     transition: left 0.3s ease-in-out;
     overflow-y: auto;
+    text-align: center;
   }
-
+  .mobile-nav.active { left: 0; }
   .mobile-nav a {
-    color: var(--oro);
+    color: var(--oro, #f8d59e);
     text-decoration: none;
     font-family: 'Playfair Display', serif;
     font-size: 1.5rem;
     margin: 8px 0;
+    display: block;
   }
-
-  .mobile-nav.active {
-    left: 0;
-  }
+  body.no-scroll { overflow: hidden; }
 
   body.no-scroll {
     overflow: hidden;
