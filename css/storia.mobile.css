@@ -28,7 +28,7 @@
       border-radius: 5px;
       transition: all 0.3s ease;
     }
-  
+   
     .hamburger-menu span {
       display: block;
       height: 3px;
@@ -73,7 +73,7 @@
       color: var(--oro);
       text-decoration: none;
       font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
+      font-size: 1.0rem;
       margin: 8px 0;
       /* Niente display:block o padding strani qui, lasciamo fare a justify-content */
     }

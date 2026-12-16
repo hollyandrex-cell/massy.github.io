@@ -68,7 +68,7 @@
     color: var(--oro);
     text-decoration: none;
     font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
+    font-size: 1.0rem;
     margin: 8px 0;
     white-space: nowrap;
     /* Rimosso display:block e padding extra per evitare conflitti */
