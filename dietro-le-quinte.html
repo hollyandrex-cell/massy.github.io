@@ -62,7 +62,7 @@
       font-weight: 500;
       letter-spacing: 1px;
       margin-top: -10px;
-      text-shadow: 0 0 8px rgba(255, 255, 255, 0.6), 1px 1px 2px rgba(0,0,0,0.8); 
+      text-shadow: 0 0 8px rgb(255, 255, 255), 1px 1px 2px rgba(0,0,0,0.8); 
     }
 
     .main-content-overlay {
@@ -208,9 +208,87 @@
     .reject-btn:hover { background: rgba(211, 84, 0, 0.2); }
 
     @media (max-width: 768px) {
-        .blog-dq-box { bottom: 10px; left: 10px; right: 10px; max-width: none; justify-content: center; text-align: center; }
-        .blog-dq-text { align-items: center; }
-    }
+
+/* 1. TITOLO GIU', LONTANO DALL'HAMBURGER */
+.hero-section {
+    padding-top: 62px !important;
+}
+.header-content h1 {
+    font-size: 1.85rem !important;
+    line-height: 1.2 !important;
+    padding: 0 42px !important;
+}
+.hamburger-menu {
+    top: 14px !important;
+    left: 12px !important;
+}
+
+/* 2. RIGA DELLE DJ PIU' LEGGIBILE */
+.header-content p.slogan {
+    background: rgba(0, 0, 0, 0.62) !important;
+    color: #ffffff !important;
+    padding: 7px 12px !important;
+    border-radius: 10px !important;
+    display: inline-block !important;
+    text-shadow: none !important;
+    line-height: 1.45 !important;
+}
+
+/* Testo centrale un pochino più leggibile */
+.main-content-overlay {
+    background: rgba(0, 0, 0, 0.58) !important;
+}
+
+/* 3. BOX BLOG NON PIU' INVADENTE - DIVENTA UN BLOCCO NORMALE */
+.blog-dq-box {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    max-width: 320px !important;
+    margin: 20px auto 90px auto !important;
+    padding: 10px 12px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    animation: none !important;
+}
+.blog-dq-box img {
+    width: 68px !important;
+    height: 68px !important;
+}
+.blog-dq-text {
+    align-items: flex-start !important;
+}
+/* Slogan: non va più sopra al titolo */
+.header-content h1 {
+    margin-bottom: 12px !important;
+}
+.header-content p.slogan {
+    background: transparent !important;
+    color: #ffffff !important;
+    padding: 0 10px !important;
+    border-radius: 0 !important;
+    display: block !important;
+    font-style: normal !important;
+    font-weight: 600 !important;
+    font-size: 1.02rem !important;
+    letter-spacing: 0.3px !important;
+    line-height: 1.65 !important;
+    margin-top: 14px !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 3px rgba(0, 0, 0, 0.9) !important;
+}
+
+/* Policy: non restano più sopra al testo */
+footer {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 20px auto 10px auto !important;
+    background: transparent !important;
+    justify-content: center !important;
+}
+}
   </style>
 </head>
 <body>
@@ -218,7 +296,8 @@
     <header class="hero-section">
     <div class="header-content">
       <h1 class="band-name">Holly And Rex Group</h1>
-      <p class="slogan">― con Rex, Holly, Dj Ling 灵, Dj Luna ☾ e Dj Nova ⭐ ―</p>
+      <p class="slogan">Con Rex, Holly, Dj Ling 灵, Dj Luna ☾ <br>
+        Dj Nova ⭐ e Dj Aura ✨</p>
     </div>
   </header>
 
