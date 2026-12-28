@@ -622,5 +622,17 @@
     "atmosfera": "Amore Mi Manchi",
     "mood": "Sentimento",
     "featuring": "Nova"
+  },
+  {
+    "title": "Vicini Vicini",
+    "artist": "luna",
+    "url": "canzoni-luna.html",
+    "search": "Vicini Vicini",
+    "sottotitolo": "",
+    "youtube_id": "GKduuubpDvs",
+    "testo_url": "testi-luna.html#mimanchi",
+    "atmosfera": "Vicini troppo vicini",
+    "mood": "Allegro - Divertente",
+    "featuring": "Luna"
   }
 ]
