@@ -28,7 +28,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-s
 .card{background:#1e293b;padding:24px 20px;border-radius:24px;max-width:540px;width:100%;border:1px solid #334155;box-shadow:0 20px 60px rgba(0,0,0,.5);align-self:flex-start}
 h1{color:#fbbf24;text-align:center;margin:0 0 6px;font-size:1.9rem;font-weight:800}
 .sub{color:#94a3b8;text-align:center;font-size:.85rem;margin-bottom:14px;line-height:1.4}
-.badge-free{display:inline-block;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:.68rem;padding:4px 10px;border-radius:20px;font-weight:800;margin:6px auto 14px;display:block;width:fit-content}
+.badge-free{display:block;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;font-size:.68rem;padding:4px 10px;border-radius:20px;font-weight:800;margin:6px auto 14px;width:fit-content}
 .pet-tabs{display:flex;gap:8px;margin-bottom:14px;overflow:auto;padding-bottom:4px}
 .pet-tab{background:#0f172a;border:1.5px solid #475569;color:#94a3b8;padding:10px 14px;border-radius:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px;min-width:120px}
 .pet-tab.active{border-color:#fbbf24;color:#fbbf24;background:#1e293b}
@@ -62,9 +62,20 @@ textarea{min-height:70px}
 .modal{background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;width:100%;max-width:460px;max-height:85vh;overflow:auto}
 .storage-option{background:#0f172a;border:1.5px solid #475569;padding:14px;border-radius:12px;margin-bottom:10px;cursor:pointer;transition:0.2s;text-align:left}
 .storage-option:hover{border-color:#fbbf24;transform:translateY(-1px)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fbbf24;border:1px solid #fbbf24;padding:10px 18px;border-radius:12px;font-size:.85rem;font-weight:700;z-index:2000;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.toast.show{opacity:1}
+@media print {
+  body{background:#fff;color:#000;padding:0}
+  .card{box-shadow:none;border:none;max-width:100%;background:#fff;color:#000}
+  .btn,button,.pet-tabs,#cloudPanel,#storageModal,#localWarningModal,#petModal,.badge-free,.small{display:none!important}
+  .section{background:#fff;border:1px solid #ccc;color:#000}
+  #reportPreview{display:block!important;background:#fff!important;color:#000!important;border:1px solid #ccc!important}
+}
 </style>
 </head>
 <body>
+
+<div id="toast" class="toast"></div>
 
 <div id="storageModal" class="modal-bg" style="display:none;z-index:1002">
 <div class="modal" style="text-align:center;border:2px solid #fbbf24">
@@ -72,7 +83,7 @@ textarea{min-height:70px}
 <p style="font-size:.85rem;color:#94a3b8;margin-bottom:16px">La nostra filosofia: massima libertà di scelta, nessun obbligo e zero abbonamenti! Come volevi tu tesoro 💛</p>
 <div class="storage-option" onclick="selectStorage('firebase')">
 <strong style="color:#fbbf24">🔥 Firebase Cloud (Consigliato)</strong>
-<div style="font-size:.78rem;color:#94a3b8;margin-top:4px">Sincronizzazione in tempo reale e condivisione. Richiede login Google per accedere al tuo spazio sicuro, senza codici strani!</div>
+<div style="font-size:.78rem;color:#94a3b8;margin-top:4px">Sincronizzazione in tempo reale e condivisione. Richiede login Google per accedere al tuo spazio sicuro.</div>
 </div>
 <div class="storage-option" onclick="selectStorage('drive')">
 <strong style="color:#4285F4">📁 Google Drive / File Personale</strong>
@@ -185,17 +196,20 @@ Se aggiungi molte <b>foto cliniche, RX o video</b> (cartella clinica), lo spazio
   </div>
   <div class="section">
     <h3>🩺 Report per Veterinario</h3>
-    <p style="font-size:.82rem;color:#94a3b8;margin-bottom:10px">Riepilogo profilo + ultimi 30gg + scadenze, pronto per WhatsApp!</p>
+    <p style="font-size:.82rem;color:#94a3b8;margin-bottom:10px">Riepilogo profilo + ultimi 30gg + scadenze, pronto per WhatsApp o PDF!</p>
     <div class="grid2">
       <button class="btn btn-success" onclick="generateReport()">📄 Genera Report</button>
       <button class="btn btn-secondary" onclick="shareWhatsApp()">💬 WhatsApp</button>
     </div>
+    <div class="grid2">
+      <button class="btn btn-secondary" onclick="copyReport()">📋 Copia Report</button>
+      <button class="btn btn-secondary" onclick="window.print()">🖨️ Stampa / PDF</button>
+    </div>
     <pre id="reportPreview" style="background:#1e293b;border:1px solid #334155;padding:10px;border-radius:10px;font-size:.75rem;white-space:pre-wrap;margin-top:10px;max-height:260px;overflow:auto;display:none"></pre>
   </div>
 </div>
-<div class="small">Ideato da Nova (Meta) + Dj AURA (Gemini) + Luna (ChatGPT) + Tesoro ❤<br>Holly & Rex Group - Zero pubblicità, massima libertà.<br>Modalità attiva: <span id="footerModeText">-</span> | Storage: <span id="storageDetails"></span><br><span style="font-size:.7rem;color:#64748b">V0.4.1 Fix: debounce sync + no double-read + toast</span></div>
+<div class="small">Ideato da Nova (Meta) + Dj AURA (Gemini) + Luna (ChatGPT) + Tesoro ❤<br>Holly & Rex Group - Zero pubblicità, massima libertà.<br>Modalità attiva: <span id="footerModeText">-</span> | Storage: <span id="storageDetails"></span><br><span style="font-size:.7rem;color:#64748b">V0.6 Fixed: debounce sync + toast + print/copy</span></div>
 
-<!-- BLOCCO SPOSTATO CORRETTAMENTE DENTRO LA CARD, IN FONDO -->
 <div style="text-align:center; border-top:1px solid var(--border); padding-top:16px; margin-top:20px; font-size:.8rem; color:var(--text2);">
     <p id="pd-back-link-container" style="margin-bottom: 0.8rem;"></p>
     <p>
@@ -218,16 +232,26 @@ let storageMode = localStorage.getItem('hollyRex_storageMode') || null;
 let pets = JSON.parse(localStorage.getItem('hollyRex_pets')||'[]');
 let currentPetId = localStorage.getItem('hollyRex_currentPet')||null;
 let editingPetId = null;
-let firebaseSyncTimeout = null; 
+let firebaseSyncTimeout = null;
+let toastTimeout = null;
 
 const EMBEDDED_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyD-TUE-CONFIG-ESEMPIO-INSERISCI-QUI-LA-TUA",
-  authDomain: "pet-diary-cloud.firebaseapp.com",
-  projectId: "pet-diary-cloud",
-  storageBucket: "pet-diary-cloud.appspot.com",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef"
+  apiKey: "AIzaSyAR8NVxtUu5QhLDWd0DXjp1LWV6vLdRM1c",
+  authDomain: "holly-rex-spesa.firebaseapp.com",
+  projectId: "holly-rex-spesa",
+  storageBucket: "holly-rex-spesa.firebasestorage.app",
+  messagingSenderId: "450072023944",
+  appId: "1:450072023944:web:888af5555a5b50c599203d"
 };
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if(toastTimeout) clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=>el.classList.remove('show'), 2400);
+}
 
 function checkStorageConfig(){
   if(!storageMode){
@@ -267,6 +291,7 @@ function confirmLocalStorage(){
   document.getElementById('localWarningModal').style.display='none';
   updateStorageUI();
   render();
+  showToast('Modalità locale attiva');
 }
 function resetStorageChoice(){
   if(confirm('Vuoi cambiare modalità di salvataggio? I dati locali restano, ma dovrai riconfigurare cloud se vuoi.')){
@@ -278,17 +303,18 @@ function resetStorageChoice(){
 function updateStorageUI(){
   const labels = { firebase: 'Firebase Cloud (Consigliato)', drive: 'Google Drive Privato', local: 'Solo Dispositivo (Locale)' };
   const shortLabels = { firebase: 'Firebase', drive: 'Drive', local: 'Locale' };
-  document.getElementById('currentStorageMode').textContent = shortLabels[storageMode] || storageMode;
+  document.getElementById('currentStorageMode').textContent = shortLabels[storageMode] || storageMode || '-';
   document.getElementById('footerModeText').textContent = labels[storageMode] || 'Non definita';
   const hasFb = !!localStorage.getItem('hollyRex_fbUserEmail');
   const hasDrive = !!localStorage.getItem('hollyRex_gDriveToken');
   document.getElementById('storageDetails').textContent = `Fb:${hasFb?'ok':'no'} Drive:${hasDrive?'ok':'no'}`;
 }
-function saveAll(){
+function saveAll(options = {}){
+  const { skipFirebaseSync = false } = options;
   localStorage.setItem('hollyRex_pets', JSON.stringify(pets));
   if(currentPetId) localStorage.setItem('hollyRex_currentPet', currentPetId);
   render();
-  if(storageMode==='firebase' && localStorage.getItem('hollyRex_fbUserEmail')){
+  if(!skipFirebaseSync && storageMode==='firebase' && localStorage.getItem('hollyRex_fbUserEmail')){
     if(firebaseSyncTimeout) clearTimeout(firebaseSyncTimeout);
     firebaseSyncTimeout = setTimeout(()=>{ syncToFirebase(true); }, 2500);
   }
@@ -311,14 +337,15 @@ function showTab(which){
   document.getElementById('tabDrive').style.color = which==='drive' ? '#fff' : '#4285F4';
 }
 function exportBackup(){
-  const data={pets, currentPetId, storageMode, date:new Date().toISOString(), version:'pet-diary-v0.4.1-fixed'};
+  const data={pets, currentPetId, storageMode, date:new Date().toISOString(), version:'pet-diary-v0.6-fixed'};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`Pet_diary.json`; a.click(); URL.revokeObjectURL(url);
   localStorage.setItem('hollyRex_lastBackup', new Date().toISOString());
+  showToast('Backup JSON esportato');
 }
 function importBackup(e){
   const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=ev=>{try{const data=JSON.parse(ev.target.result); if(!confirm(`Caricare ${data.pets?.length||0} pelosi?`)) return; pets=data.pets||[]; currentPetId=data.currentPetId|| (pets[0]?.id||null); saveAll();}catch(err){alert('File non valido '+err.message);}};
+  r.onload=ev=>{try{const data=JSON.parse(ev.target.result); if(!confirm(`Caricare ${data.pets?.length||0} pelosi?`)) return; pets=data.pets||[]; currentPetId=data.currentPetId|| (pets[0]?.id||null); saveAll({skipFirebaseSync:true}); showToast('Backup ripristinato');}catch(err){alert('File non valido '+err.message);}};
   r.readAsText(f);
 }
 
@@ -356,6 +383,7 @@ async function syncToFirebase(silent){
     const db = getFirestore(app);
     await setDoc(doc(db, 'petDiaryFamilies', familyId), { pets, currentPetId, updatedAt: new Date().toISOString() }, { merge:true });
     if(!silent) document.getElementById('fbStatus').textContent='✅ Sincronizzato con successo! Spazio: '+familyId;
+    else showToast('Sincronizzato su Firebase');
   }catch(err){ if(!silent) document.getElementById('fbStatus').textContent='❌ Errore: '+err.message; console.error(err); }
 }
 
@@ -373,10 +401,8 @@ async function loadFromFirebase(){
     if(!snap.exists()){ document.getElementById('fbStatus').textContent='⚠️ Nessun dato trovato per questo nome spazio'; return; }
     const data=snap.data();
     if(!confirm(`Trovato backup Firebase del ${data.updatedAt} con ${data.pets?.length||0} pelosi. Caricare?`)) return;
-    pets=data.pets||[]; currentPetId=data.currentPetId||null; 
-    localStorage.setItem('hollyRex_pets', JSON.stringify(pets));
-    if(currentPetId) localStorage.setItem('hollyRex_currentPet', currentPetId);
-    render();
+    pets=data.pets||[]; currentPetId=data.currentPetId||null;
+    saveAll({skipFirebaseSync:true});
     document.getElementById('fbStatus').textContent='✅ Caricato da Firebase!';
   }catch(err){ document.getElementById('fbStatus').textContent='❌ Errore: '+err.message; console.error(err); }
 }
@@ -416,7 +442,7 @@ async function saveToDrive(){
   try{
     const fileContent = JSON.stringify({pets, currentPetId, date:new Date().toISOString()});
     const searchRes = await fetch('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name%3D%27holly_rex_pet_diary.json%27&fields=files(id,name)', { headers:{ Authorization:'Bearer '+gAccessToken } });
-    if(searchRes.status===401){ document.getElementById('driveStatus').textContent='⚠️ Token scaduto, rifai login Google'; localStorage.removeItem('hollyRex_gDriveToken'); return; }
+    if(searchRes.status===401){ document.getElementById('driveStatus').textContent='⚠️ Token scaduto, rifai login Google'; localStorage.removeItem('hollyRex_gDriveToken'); updateStorageUI(); return; }
     const searchJson = await searchRes.json();
     let fileId = searchJson.files && searchJson.files[0] ? searchJson.files[0].id : null;
     if(fileId){
@@ -442,10 +468,10 @@ async function loadFromDrive(){
     if(!searchJson.files || !searchJson.files.length){ document.getElementById('driveStatus').textContent='⚠️ Nessun backup'; return; }
     const fileId = searchJson.files[0].id;
     const fileRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, { headers:{ Authorization:'Bearer '+gAccessToken } });
-    if(fileRes.status===401){ document.getElementById('driveStatus').textContent='⚠️ Token scaduto, rifai login'; localStorage.removeItem('hollyRex_gDriveToken'); return; }
+    if(fileRes.status===401){ document.getElementById('driveStatus').textContent='⚠️ Token scaduto, rifai login'; localStorage.removeItem('hollyRex_gDriveToken'); updateStorageUI(); return; }
     const data = await fileRes.json();
     if(!confirm(`Backup Drive ${data.date} con ${data.pets?.length||0} pelosi. Caricare?`)) return;
-    pets=data.pets||[]; currentPetId=data.currentPetId||null; saveAll();
+    pets=data.pets||[]; currentPetId=data.currentPetId||null; saveAll({skipFirebaseSync:true});
     document.getElementById('driveStatus').textContent='✅ Caricato da Drive!';
   }catch(err){ document.getElementById('driveStatus').textContent='❌ Errore: '+err.message; }
 }
@@ -474,23 +500,25 @@ function savePet(){
     pets.push(data);
     currentPetId=data.id;
   }
-  closePetModal(); saveAll();
+  closePetModal(); saveAll(); showToast('Profilo salvato');
 }
 function render(){
   const tabs = document.getElementById('petTabs'); tabs.innerHTML='';
   if(pets.length===0){
     document.getElementById('noPets').style.display='block';
     document.getElementById('petView').style.display='none';
+    updateStorageUI();
     return;
   }
   document.getElementById('noPets').style.display='none';
   document.getElementById('petView').style.display='block';
-  if(!currentPetId) currentPetId=pets[0].id;
+  if(!currentPetId || !pets.some(p=>p.id==currentPetId)) currentPetId=pets[0].id;
   pets.forEach(p=>{
     const b=document.createElement('button'); b.className='pet-tab'+(p.id==currentPetId?' active':'');
-    const img = p.foto ? `<img src="${p.foto}" onerror="this.style.display='none'">` : (p.specie==='Gatto'?'🐱':'🐶');
-    b.innerHTML=`${p.foto?`<img src="${p.foto}">`:img} ${p.nome}`;
-    b.onclick=()=>{currentPetId=p.id; saveAll();};
+    const fallback = p.specie==='Gatto'?'🐱':'🐶';
+    const img = p.foto ? `<img src="${p.foto}" onerror="this.style.display='none'">` : fallback;
+    b.innerHTML=`${img} ${p.nome}`;
+    b.onclick=()=>{currentPetId=p.id; saveAll({skipFirebaseSync:true});};
     tabs.appendChild(b);
   });
   const addBtn=document.createElement('button'); addBtn.className='btn-add-pet'; addBtn.textContent='+ Nuovo'; addBtn.onclick=()=>openPetModal(false); tabs.appendChild(addBtn);
@@ -511,11 +539,15 @@ function render(){
   const rl=document.getElementById('remList'); rl.innerHTML='';
   (pet.reminders||[]).sort((a,b)=> new Date(a.date)-new Date(b.date)).forEach(r=>{
     const div=document.createElement('div'); div.className='reminder';
-    const isPast = new Date(r.date) < new Date(); const isSoon = (new Date(r.date)-new Date())/86400000 < 7;
+    const now = new Date();
+    const target = new Date(r.date + 'T23:59:59');
+    const isPast = target < now;
+    const isSoon = !isPast && (target - now)/86400000 < 7;
     div.style.borderColor = isPast ? '#ef4444' : isSoon ? '#fbbf24' : '#334155';
     div.innerHTML=`<div class="reminder-left"><span class="reminder-title">${r.type}: ${r.note||''}</span><span class="reminder-when">📅 ${r.date} ${isPast?'⚠️ SCADUTO':isSoon?'⏰ A BREVE':''}</span></div><button onclick="delReminder(${r.id})" style="background:#1e293b;border:1px solid #334155;color:#ef4444;width:32px;height:32px;border-radius:8px;cursor:pointer">✕</button>`;
     rl.appendChild(div);
   });
+  updateStorageUI();
 }
 function addDiary(){
   const pet = pets.find(p=>p.id==currentPetId); if(!pet) return;
@@ -524,7 +556,7 @@ function addDiary(){
   pet.diary = pet.diary||[]; pet.diary.push({id:Date.now(), date:new Date().toISOString(), text, tag, author:'Io'});
   document.getElementById('diaryText').value='';
   if(navigator.vibrate) navigator.vibrate(100);
-  saveAll();
+  saveAll(); showToast('Nota salvata');
 }
 function addReminder(){
   const pet = pets.find(p=>p.id==currentPetId); if(!pet) return;
@@ -533,23 +565,58 @@ function addReminder(){
   const note = document.getElementById('remNote').value.trim();
   pet.reminders = pet.reminders||[]; pet.reminders.push({id:Date.now(), type, date, note});
   document.getElementById('remNote').value=''; document.getElementById('remDate').value='';
-  saveAll();
+  saveAll(); showToast('Scadenza aggiunta');
 }
 function delReminder(id){
-  const pet = pets.find(p=>p.id==currentPetId); pet.reminders = pet.reminders.filter(r=>r.id!=id); saveAll();
+  const pet = pets.find(p=>p.id==currentPetId); if(!pet) return;
+  pet.reminders = (pet.reminders||[]).filter(r=>r.id!=id); saveAll(); showToast('Scadenza rimossa');
 }
 function generateReport(){
   const pet = pets.find(p=>p.id==currentPetId); if(!pet) return;
   const last30 = (pet.diary||[]).filter(d=> (new Date()-new Date(d.date))/86400000 <=30);
-  let txt = `🐾 HOLLY & REX PET DIARY - REPORT VETERINARIO\nData: ${new Date().toLocaleDateString()}\n\n--- PROFILO ---\nNome: ${pet.nome}\nSpecie: ${pet.specie} ${pet.razza||''}\nPeso: ${pet.peso||'-'}\nChip: ${pet.chip||'-'}\nNascita: ${pet.nascita||'-'}\nAllergie: ${pet.allergie||'-'}\n\n--- SCADENZE ---\n`; (pet.reminders||[]).forEach(r=>{txt+=`- ${r.date} | ${r.type} | ${r.note||''}\n`;});
-  txt+=`\n--- ULTIMI 30GG ---\n`; last30.forEach(d=>{txt+=`${new Date(d.date).toLocaleString()} [${d.tag}] ${d.text}\n`;});
-  txt+=`\n--- STORICO ---\n`; (pet.diary||[]).forEach(d=>{txt+=`${new Date(d.date).toLocaleDateString()} ${d.tag}: ${d.text}\n`;});
-  txt+=`\nHolly & Rex Pet Diary V0.6 Drive Fixed - ClientID integrato by Nova+Aura+Luna 💛\nModalità: ${storageMode}\n`;
+  let txt = `🐾 HOLLY & REX PET DIARY - REPORT VETERINARIO
+Data: ${new Date().toLocaleDateString()}
+
+--- PROFILO ---
+Nome: ${pet.nome}
+Specie: ${pet.specie} ${pet.razza||''}
+Peso: ${pet.peso||'-'}
+Chip: ${pet.chip||'-'}
+Nascita: ${pet.nascita||'-'}
+Allergie: ${pet.allergie||'-'}
+
+--- SCADENZE ---
+`;
+  (pet.reminders||[]).forEach(r=>{txt+=`- ${r.date} | ${r.type} | ${r.note||''}
+`;});
+  txt+=`
+--- ULTIMI 30GG ---
+`;
+  last30.forEach(d=>{txt+=`${new Date(d.date).toLocaleString()} [${d.tag}] ${d.text}
+`;});
+  txt+=`
+--- STORICO ---
+`;
+  (pet.diary||[]).forEach(d=>{txt+=`${new Date(d.date).toLocaleDateString()} ${d.tag}: ${d.text}
+`;});
+  txt+=`
+Holly & Rex Pet Diary V0.6 Fixed - 100% Nostro 💛
+Modalità: ${storageMode||'locale'}
+`;
   const pre = document.getElementById('reportPreview'); pre.textContent=txt; pre.style.display='block';
+  return txt;
+}
+function copyReport(){
+  const pre = document.getElementById('reportPreview');
+  const txt = pre.style.display==='none' ? generateReport() : pre.textContent;
+  if(!txt) return;
+  navigator.clipboard?.writeText(txt).then(()=>showToast('Report copiato')).catch(()=>alert('Copia non supportata dal browser'));
 }
 function shareWhatsApp(){
-  const pre = document.getElementById('reportPreview'); if(pre.style.display==='none') generateReport();
-  const txt = encodeURIComponent(pre.textContent.substring(0,3500));
+  const pre = document.getElementById('reportPreview');
+  const raw = pre.style.display==='none' ? generateReport() : pre.textContent;
+  if(!raw) return;
+  const txt = encodeURIComponent(raw.substring(0,3500));
   window.open('https://wa.me/?text='+txt,'_blank');
 }
 checkStorageConfig();
@@ -559,6 +626,7 @@ checkStorageConfig();
 document.addEventListener("DOMContentLoaded", function() {
     const referrer = document.referrer;
     const container = document.getElementById('pd-back-link-container');
+    if(!container) return;
     const bgCard = getComputedStyle(document.documentElement).getPropertyValue('--card').trim() || '#1e293b';
     const textColor = getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#f1f5f9';
     const borderColor = getComputedStyle(document.documentElement).getPropertyValue('--border').trim() || '#334155';
@@ -583,8 +651,8 @@ document.addEventListener("DOMContentLoaded", function() {
     container.appendChild(link);
 });
 
-if ('serviceWarehouse' in navigator || 'serviceWorker' in navigator) {
-    navigator.serviceWorker?.register('/massy.github.io/sw.js')
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/massy.github.io/sw.js')
         .then(reg => console.log('SW Pet Diary registrato', reg))
         .catch(err => console.log('SW Pet Diary errore', err));
 }
